@@ -1,0 +1,2935 @@
+nohup: les entrées sont ignorées
+
+> chatworld-backend@1.0.0 start
+> node server.js
+
+🚀 Serveur Chatworld démarré sur le port 3001
+📊 Environnement: development
+🔗 API disponible sur: http://0.0.0.0:3001
+📱 Accessible depuis: http://192.168.1.101:3001
+(node:33728) NOTE: The AWS SDK for JavaScript (v2) is in maintenance mode.
+ SDK releases are limited to address critical bug fixes and security issues only.
+
+Please migrate your code to use AWS SDK for JavaScript (v3).
+For more information, check the blog post at https://a.co/cUPnyil
+(Use `node --trace-warnings ...` to show where the warning was created)
+✅ Connecté à PostgreSQL
+🧪 Test de connexion Wasabi...
+🔑 Configuration: {
+  bucket: 'filactualiter',
+  endpoint: 'https://s3.eu-west-2.wasabisys.com',
+  region: 'eu-west-2',
+  hasAccessKey: true,
+  hasSecretKey: true
+}
+🔄 Test de connexion avec timeout adapté à la connectivité...
+Erreur: {
+  message: 'Non trouvé - /',
+  stack: 'Error: Non trouvé - /\n' +
+    '    at notFound (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/middleware/errorHandler.js:2:17)\n' +
+    '    at Layer.handle [as handle_request] (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/layer.js:95:5)\n' +
+    '    at trim_prefix (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:328:13)\n' +
+    '    at /home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:286:9\n' +
+    '    at Function.process_params (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:346:12)\n' +
+    '    at next (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:280:10)\n' +
+    '    at urlencodedParser (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/body-parser/lib/types/urlencoded.js:94:7)\n' +
+    '    at Layer.handle [as handle_request] (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/layer.js:95:5)\n' +
+    '    at trim_prefix (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:328:13)\n' +
+    '    at /home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:286:9',
+  code: undefined,
+  statusCode: 404
+}
+127.0.0.1 - - [24/Sep/2025:06:23:58 +0000] "GET / HTTP/1.1" 404 2603 "-" "curl/7.81.0"
+❌ Détails erreur Wasabi: {
+  name: 'TimeoutError',
+  message: 'Erreur inconnue',
+  code: 'TimeoutError',
+  statusCode: 'NO_STATUS',
+  region: 'eu-west-2',
+  requestId: undefined,
+  stack: 'AggregateError [ETIMEDOUT]: '
+}
+🔄 Le service tentera de se reconnecter automatiquement...
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '19ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as unread_count\n' +
+    '       FROM messages m\n' +
+    '       JOIN utilisateurs u ON m.sender_id = u.id\n' +
+    '       WHERE m.receiver_id = $1\n' +
+    '       AND m.is_read = false\n' +
+    '       AND m.deleted_for_user_id IS DISTINCT FROM $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )',
+  duration: '4ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:24:13 +0000] "GET /api/messages/unread-count HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '3ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '2ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'UPDATE utilisateurs SET last_seen = NOW() WHERE id = $1',
+  duration: '7ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:24:39 +0000] "POST /api/users/status HTTP/1.1" 200 130 "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '2ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '3ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT u.*,\n' +
+    '              (SELECT COUNT(*) FROM followers WHERE following_id = u.id) as followers_count,\n' +
+    '              (SELECT COUNT(*) FROM followers WHERE follower_id = u.id) as following_count,\n' +
+    '              (SELECT COUNT(*) FROM photos WHERE utilisateur_id = u.id) as photos_count,\n' +
+    '              (SELECT COUNT(*) FROM videos WHERE utilisateur_id = u.id) as videos_count\n' +
+    '       FROM utilisateurs u\n' +
+    '       WHERE u.id = $1',
+  duration: '11ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:24:52 +0000] "GET /api/auth/me HTTP/1.1" 200 812 "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+Erreur: {
+  message: 'Non autorisé, pas de token',
+  stack: 'Error: Non autorisé, pas de token\n' +
+    '    at /home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/middleware/auth.js:37:11\n' +
+    '    at asyncUtilWrap (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express-async-handler/index.js:3:20)\n' +
+    '    at Layer.handle [as handle_request] (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/layer.js:95:5)\n' +
+    '    at next (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/route.js:149:13)\n' +
+    '    at Route.dispatch (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/route.js:119:3)\n' +
+    '    at Layer.handle [as handle_request] (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/layer.js:95:5)\n' +
+    '    at /home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:284:15\n' +
+    '    at param (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:365:14)\n' +
+    '    at param (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:376:14)\n' +
+    '    at Function.process_params (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:421:3)',
+  code: undefined,
+  statusCode: 401
+}
+Erreur: {
+  message: 'Non autorisé, pas de token',
+  stack: 'Error: Non autorisé, pas de token\n' +
+    '    at /home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/middleware/auth.js:37:11\n' +
+    '    at asyncUtilWrap (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express-async-handler/index.js:3:20)\n' +
+    '    at Layer.handle [as handle_request] (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/layer.js:95:5)\n' +
+    '    at next (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/route.js:149:13)\n' +
+    '    at Route.dispatch (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/route.js:119:3)\n' +
+    '    at Layer.handle [as handle_request] (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/layer.js:95:5)\n' +
+    '    at /home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:284:15\n' +
+    '    at param (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:365:14)\n' +
+    '    at param (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:376:14)\n' +
+    '    at Function.process_params (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:421:3)',
+  code: undefined,
+  statusCode: 401
+}
+192.168.1.119 - - [24/Sep/2025:06:24:52 +0000] "GET /api/stories/my-stories/ad484113-4d1e-44df-bec5-c4891b59f3d1 HTTP/1.1" 401 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+192.168.1.119 - - [24/Sep/2025:06:24:52 +0000] "GET /api/stories/following-stories/ad484113-4d1e-44df-bec5-c4891b59f3d1 HTTP/1.1" 401 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: 'SELECT s.*, u.nom, u.prenom, u.username, u.photo as user_photo, u.badge_verified,\n' +
+    '              CASE\n' +
+    '                WHEN $1::text IS NOT NULL AND $1::text = ANY(s.viewer_ids) THEN true\n' +
+    '                ELSE false\n' +
+    '              END as viewed_by_user\n' +
+    '       FROM stories s\n' +
+    '       JOIN utilisateurs u ON s.user_id = u.id\n' +
+    "       WHERE s.created_at > NOW() - INTERVAL '24 hours'\n" +
+    '       AND s.is_promoted = true\n' +
+    "       AND s.visibility = 'public'\n" +
+    '       AND ($1::text IS NULL OR s.user_id::text NOT IN (\n' +
+    '         SELECT bloque_id::text FROM blocages WHERE bloqueur_id::text = $1::text\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id::text FROM blocages WHERE bloque_id::text = $1::text\n' +
+    '       ))\n' +
+    '       ORDER BY s.created_at DESC',
+  duration: '12ms',
+  rows: 0
+}
+192.168.1.119 - - [24/Sep/2025:06:24:52 +0000] "GET /api/stories/promoted-stories HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '5ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT u.*,\n' +
+    '              (SELECT COUNT(*) FROM followers WHERE following_id = u.id) as followers_count,\n' +
+    '              (SELECT COUNT(*) FROM followers WHERE follower_id = u.id) as following_count,\n' +
+    '              (SELECT COUNT(*) FROM photos WHERE utilisateur_id = u.id) as photos_count,\n' +
+    '              (SELECT COUNT(*) FROM videos WHERE utilisateur_id = u.id) as videos_count\n' +
+    '       FROM utilisateurs u\n' +
+    '       WHERE u.id = $1',
+  duration: '4ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:24:52 +0000] "GET /api/auth/me HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '29ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '25ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '23ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT u.*,\n' +
+    '              (SELECT COUNT(*) FROM followers WHERE following_id = u.id) as followers_count,\n' +
+    '              (SELECT COUNT(*) FROM followers WHERE follower_id = u.id) as following_count,\n' +
+    '              (SELECT COUNT(*) FROM photos WHERE utilisateur_id = u.id) as photos_count,\n' +
+    '              (SELECT COUNT(*) FROM videos WHERE utilisateur_id = u.id) as videos_count\n' +
+    '       FROM utilisateurs u\n' +
+    '       WHERE u.id = $1',
+  duration: '7ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:24:52 +0000] "GET /api/auth/me HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '3ms',
+  rows: 1
+}
+🎥 [API] Récupération des vidéos pour userId: ad484113-4d1e-44df-bec5-c4891b59f3d1, page: 1, limit: 20
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as unread_count\n' +
+    '       FROM messages m\n' +
+    '       JOIN utilisateurs u ON m.sender_id = u.id\n' +
+    '       WHERE m.receiver_id = $1\n' +
+    '       AND m.is_read = false\n' +
+    '       AND m.deleted_for_user_id IS DISTINCT FROM $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )',
+  duration: '4ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:24:52 +0000] "GET /api/messages/unread-count HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: 'UPDATE utilisateurs SET last_seen = NOW() WHERE id = $1',
+  duration: '9ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:24:52 +0000] "POST /api/users/status HTTP/1.1" 200 129 "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: 'SELECT EXISTS(SELECT 1 FROM blocages WHERE (bloqueur_id = $1 AND bloque_id = $2) OR (bloqueur_id = $2 AND bloque_id = $1))',
+  duration: '4ms',
+  rows: 1
+}
+📊 [API] Pagination: limit=20, offset=0
+📌 Requête exécutée: {
+  text: 'SELECT v.*, u.nom, u.prenom, u.username, u.photo as user_photo, u.badge_verified,\n' +
+    '              co_author.nom as co_author_nom, co_author.prenom as co_author_prenom,\n' +
+    '              co_author.username as co_author_username, co_author.photo as co_author_photo,\n' +
+    '              (SELECT COUNT(*) FROM commentaires WHERE video_id = v.id) as comment_count\n' +
+    '       FROM videos v\n' +
+    '       JOIN utilisateurs u ON v.utilisateur_id = u.id\n' +
+    '       LEFT JOIN utilisateurs co_author ON v.co_author_id = co_author.id\n' +
+    '       WHERE v.utilisateur_id = $1\n' +
+    '       ORDER BY v.date_creation DESC\n' +
+    '       LIMIT $2 OFFSET $3',
+  duration: '2ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as total FROM videos WHERE utilisateur_id = $1',
+  duration: '1ms',
+  rows: 1
+}
+✅ [API] Vidéos trouvées: 1/1 pour userId: ad484113-4d1e-44df-bec5-c4891b59f3d1
+192.168.1.119 - - [24/Sep/2025:06:24:52 +0000] "GET /api/videos/user/ad484113-4d1e-44df-bec5-c4891b59f3d1 HTTP/1.1" 200 853 "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '2ms',
+  rows: 1
+}
+📸 [API] Récupération des photos pour userId: ad484113-4d1e-44df-bec5-c4891b59f3d1, page: 1, limit: 20
+📌 Requête exécutée: {
+  text: 'SELECT EXISTS(SELECT 1 FROM blocages WHERE (bloqueur_id = $1 AND bloque_id = $2) OR (bloqueur_id = $2 AND bloque_id = $1))',
+  duration: '1ms',
+  rows: 1
+}
+📊 [API] Pagination: limit=20, offset=0
+📌 Requête exécutée: {
+  text: 'SELECT p.*, u.nom, u.prenom, u.username, u.photo as user_photo, u.badge_verified,\n' +
+    '              co_author.nom as co_author_nom, co_author.prenom as co_author_prenom,\n' +
+    '              co_author.username as co_author_username, co_author.photo as co_author_photo,\n' +
+    '              (SELECT COUNT(*) FROM commentaires WHERE photo_id = p.id) as comment_count,\n' +
+    '              CASE\n' +
+    '                WHEN $3::uuid IS NOT NULL THEN (\n' +
+    '                  SELECT COUNT(*) FROM photo_ratings WHERE photo_id = p.id AND user_id = $3\n' +
+    '                ) > 0\n' +
+    '                ELSE false\n' +
+    '              END as user_has_rated\n' +
+    '       FROM photos p\n' +
+    '       JOIN utilisateurs u ON p.utilisateur_id = u.id\n' +
+    '       LEFT JOIN utilisateurs co_author ON p.co_author_id = co_author.id\n' +
+    '       WHERE p.utilisateur_id = $1\n' +
+    '       ORDER BY p.date_creation DESC\n' +
+    '       LIMIT $2 OFFSET $4',
+  duration: '6ms',
+  rows: 14
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as total FROM photos WHERE utilisateur_id = $1',
+  duration: '2ms',
+  rows: 1
+}
+✅ [API] Photos trouvées: 14/14 pour userId: ad484113-4d1e-44df-bec5-c4891b59f3d1
+192.168.1.119 - - [24/Sep/2025:06:24:52 +0000] "GET /api/photos/user/ad484113-4d1e-44df-bec5-c4891b59f3d1 HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '1ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT u.id, u.nom, u.prenom, u.username, u.photo, u.badge_verified,\n' +
+    '              u.is_pro, u.categorie_pro, u.pays, f.date_creation,\n' +
+    '              (SELECT COUNT(*) FROM followers WHERE following_id = u.id) as followers_count,\n' +
+    '              (SELECT COUNT(*) > 0 FROM followers\n' +
+    '               WHERE follower_id = $1 AND following_id = u.id) as is_following\n' +
+    '       FROM followers f\n' +
+    '       JOIN utilisateurs u ON f.follower_id = u.id\n' +
+    '       WHERE f.following_id = $2\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )\n' +
+    '       ORDER BY f.date_creation DESC\n' +
+    '       LIMIT $3 OFFSET $4',
+  duration: '2ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as total\n' +
+    '       FROM followers f\n' +
+    '       JOIN utilisateurs u ON f.follower_id = u.id\n' +
+    '       WHERE f.following_id = $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $2\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $2\n' +
+    '       )',
+  duration: '1ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:24:52 +0000] "GET /api/follows/ad484113-4d1e-44df-bec5-c4891b59f3d1/followers HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '1ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT u.id, u.nom, u.prenom, u.username, u.photo, u.badge_verified,\n' +
+    '              u.is_pro, u.categorie_pro, u.pays, f.date_creation,\n' +
+    '              (SELECT COUNT(*) FROM followers WHERE following_id = u.id) as followers_count,\n' +
+    '              (SELECT COUNT(*) > 0 FROM followers\n' +
+    '               WHERE follower_id = $1 AND following_id = u.id) as is_following\n' +
+    '       FROM followers f\n' +
+    '       JOIN utilisateurs u ON f.following_id = u.id\n' +
+    '       WHERE f.follower_id = $2\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )\n' +
+    '       ORDER BY f.date_creation DESC\n' +
+    '       LIMIT $3 OFFSET $4',
+  duration: '2ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as total\n' +
+    '       FROM followers f\n' +
+    '       JOIN utilisateurs u ON f.following_id = u.id\n' +
+    '       WHERE f.follower_id = $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $2\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $2\n' +
+    '       )',
+  duration: '4ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:24:52 +0000] "GET /api/follows/ad484113-4d1e-44df-bec5-c4891b59f3d1/following HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '1ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT u.*,\n' +
+    '              (SELECT COUNT(*) FROM followers WHERE following_id = u.id) as followers_count,\n' +
+    '              (SELECT COUNT(*) FROM followers WHERE follower_id = u.id) as following_count,\n' +
+    '              (SELECT COUNT(*) FROM photos WHERE utilisateur_id = u.id) as photos_count,\n' +
+    '              (SELECT COUNT(*) FROM videos WHERE utilisateur_id = u.id) as videos_count\n' +
+    '       FROM utilisateurs u\n' +
+    '       WHERE u.id = $1',
+  duration: '1ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:24:52 +0000] "GET /api/auth/me HTTP/1.1" 200 812 "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '1ms',
+  rows: 1
+}
+🎥 [API] Récupération des vidéos pour userId: ad484113-4d1e-44df-bec5-c4891b59f3d1, page: 1, limit: 20
+📌 Requête exécutée: {
+  text: 'SELECT EXISTS(SELECT 1 FROM blocages WHERE (bloqueur_id = $1 AND bloque_id = $2) OR (bloqueur_id = $2 AND bloque_id = $1))',
+  duration: '1ms',
+  rows: 1
+}
+📊 [API] Pagination: limit=20, offset=0
+📌 Requête exécutée: {
+  text: 'SELECT v.*, u.nom, u.prenom, u.username, u.photo as user_photo, u.badge_verified,\n' +
+    '              co_author.nom as co_author_nom, co_author.prenom as co_author_prenom,\n' +
+    '              co_author.username as co_author_username, co_author.photo as co_author_photo,\n' +
+    '              (SELECT COUNT(*) FROM commentaires WHERE video_id = v.id) as comment_count\n' +
+    '       FROM videos v\n' +
+    '       JOIN utilisateurs u ON v.utilisateur_id = u.id\n' +
+    '       LEFT JOIN utilisateurs co_author ON v.co_author_id = co_author.id\n' +
+    '       WHERE v.utilisateur_id = $1\n' +
+    '       ORDER BY v.date_creation DESC\n' +
+    '       LIMIT $2 OFFSET $3',
+  duration: '1ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as total FROM videos WHERE utilisateur_id = $1',
+  duration: '0ms',
+  rows: 1
+}
+✅ [API] Vidéos trouvées: 1/1 pour userId: ad484113-4d1e-44df-bec5-c4891b59f3d1
+192.168.1.119 - - [24/Sep/2025:06:24:52 +0000] "GET /api/videos/user/ad484113-4d1e-44df-bec5-c4891b59f3d1 HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '1ms',
+  rows: 1
+}
+📸 [API] Récupération des photos pour userId: ad484113-4d1e-44df-bec5-c4891b59f3d1, page: 1, limit: 20
+📌 Requête exécutée: {
+  text: 'SELECT EXISTS(SELECT 1 FROM blocages WHERE (bloqueur_id = $1 AND bloque_id = $2) OR (bloqueur_id = $2 AND bloque_id = $1))',
+  duration: '1ms',
+  rows: 1
+}
+📊 [API] Pagination: limit=20, offset=0
+📌 Requête exécutée: {
+  text: 'SELECT p.*, u.nom, u.prenom, u.username, u.photo as user_photo, u.badge_verified,\n' +
+    '              co_author.nom as co_author_nom, co_author.prenom as co_author_prenom,\n' +
+    '              co_author.username as co_author_username, co_author.photo as co_author_photo,\n' +
+    '              (SELECT COUNT(*) FROM commentaires WHERE photo_id = p.id) as comment_count,\n' +
+    '              CASE\n' +
+    '                WHEN $3::uuid IS NOT NULL THEN (\n' +
+    '                  SELECT COUNT(*) FROM photo_ratings WHERE photo_id = p.id AND user_id = $3\n' +
+    '                ) > 0\n' +
+    '                ELSE false\n' +
+    '              END as user_has_rated\n' +
+    '       FROM photos p\n' +
+    '       JOIN utilisateurs u ON p.utilisateur_id = u.id\n' +
+    '       LEFT JOIN utilisateurs co_author ON p.co_author_id = co_author.id\n' +
+    '       WHERE p.utilisateur_id = $1\n' +
+    '       ORDER BY p.date_creation DESC\n' +
+    '       LIMIT $2 OFFSET $4',
+  duration: '7ms',
+  rows: 14
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as total FROM photos WHERE utilisateur_id = $1',
+  duration: '1ms',
+  rows: 1
+}
+✅ [API] Photos trouvées: 14/14 pour userId: ad484113-4d1e-44df-bec5-c4891b59f3d1
+192.168.1.119 - - [24/Sep/2025:06:24:52 +0000] "GET /api/photos/user/ad484113-4d1e-44df-bec5-c4891b59f3d1 HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '1ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT u.id, u.nom, u.prenom, u.username, u.photo, u.badge_verified,\n' +
+    '              u.is_pro, u.categorie_pro, u.pays, f.date_creation,\n' +
+    '              (SELECT COUNT(*) FROM followers WHERE following_id = u.id) as followers_count,\n' +
+    '              (SELECT COUNT(*) > 0 FROM followers\n' +
+    '               WHERE follower_id = $1 AND following_id = u.id) as is_following\n' +
+    '       FROM followers f\n' +
+    '       JOIN utilisateurs u ON f.follower_id = u.id\n' +
+    '       WHERE f.following_id = $2\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )\n' +
+    '       ORDER BY f.date_creation DESC\n' +
+    '       LIMIT $3 OFFSET $4',
+  duration: '3ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as total\n' +
+    '       FROM followers f\n' +
+    '       JOIN utilisateurs u ON f.follower_id = u.id\n' +
+    '       WHERE f.following_id = $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $2\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $2\n' +
+    '       )',
+  duration: '2ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:24:52 +0000] "GET /api/follows/ad484113-4d1e-44df-bec5-c4891b59f3d1/followers HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '0ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT u.id, u.nom, u.prenom, u.username, u.photo, u.badge_verified,\n' +
+    '              u.is_pro, u.categorie_pro, u.pays, f.date_creation,\n' +
+    '              (SELECT COUNT(*) FROM followers WHERE following_id = u.id) as followers_count,\n' +
+    '              (SELECT COUNT(*) > 0 FROM followers\n' +
+    '               WHERE follower_id = $1 AND following_id = u.id) as is_following\n' +
+    '       FROM followers f\n' +
+    '       JOIN utilisateurs u ON f.following_id = u.id\n' +
+    '       WHERE f.follower_id = $2\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )\n' +
+    '       ORDER BY f.date_creation DESC\n' +
+    '       LIMIT $3 OFFSET $4',
+  duration: '1ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as total\n' +
+    '       FROM followers f\n' +
+    '       JOIN utilisateurs u ON f.following_id = u.id\n' +
+    '       WHERE f.follower_id = $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $2\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $2\n' +
+    '       )',
+  duration: '1ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:24:52 +0000] "GET /api/follows/ad484113-4d1e-44df-bec5-c4891b59f3d1/following HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '1ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '2ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as unread_count\n' +
+    '       FROM messages m\n' +
+    '       JOIN utilisateurs u ON m.sender_id = u.id\n' +
+    '       WHERE m.receiver_id = $1\n' +
+    '       AND m.is_read = false\n' +
+    '       AND m.deleted_for_user_id IS DISTINCT FROM $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )',
+  duration: '2ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:25:22 +0000] "GET /api/messages/unread-count HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '2ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '2ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as unread_count\n' +
+    '       FROM messages m\n' +
+    '       JOIN utilisateurs u ON m.sender_id = u.id\n' +
+    '       WHERE m.receiver_id = $1\n' +
+    '       AND m.is_read = false\n' +
+    '       AND m.deleted_for_user_id IS DISTINCT FROM $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )',
+  duration: '3ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:25:52 +0000] "GET /api/messages/unread-count HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '2ms',
+  rows: 1
+}
+🎥 [API] Début upload vidéo...
+🎥 [API] Données reçues: {
+  user: 'ad484113-4d1e-44df-bec5-c4891b59f3d1',
+  file: 'video-3fa39ded-fa7f-435b-a52a-cff273ba2507.mp4 (4633884 bytes)',
+  body: [Object: null prototype] {
+    description: 'Friend',
+    thumbnail_text: 'Ghhhh',
+    thumbnail_text_position: '{"top":0,"left":0}'
+  }
+}
+🎥 [API] Paramètres traités: {
+  description: 'Friend',
+  co_author_id: undefined,
+  thumbnail_text: 'Ghhhh',
+  thumbnail_text_position: '{"top":0,"left":0}'
+}
+🚀 Upload vidéo vers Wasabi...
+📹 Upload vidéo vers Wasabi...
+🚀 Upload vers Wasabi (tentative 1): {
+  bucket: 'filactualiter',
+  keyName: 'videos/ad484113-4d1e-44df-bec5-c4891b59f3d1/1758695154479.mp4',
+  contentType: 'video/mp4',
+  size: 4633884
+}
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '2ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '2ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as unread_count\n' +
+    '       FROM messages m\n' +
+    '       JOIN utilisateurs u ON m.sender_id = u.id\n' +
+    '       WHERE m.receiver_id = $1\n' +
+    '       AND m.is_read = false\n' +
+    '       AND m.deleted_for_user_id IS DISTINCT FROM $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )',
+  duration: '3ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:26:22 +0000] "GET /api/messages/unread-count HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '1ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '3ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as unread_count\n' +
+    '       FROM messages m\n' +
+    '       JOIN utilisateurs u ON m.sender_id = u.id\n' +
+    '       WHERE m.receiver_id = $1\n' +
+    '       AND m.is_read = false\n' +
+    '       AND m.deleted_for_user_id IS DISTINCT FROM $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )',
+  duration: '3ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:26:52 +0000] "GET /api/messages/unread-count HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '1ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '2ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as unread_count\n' +
+    '       FROM messages m\n' +
+    '       JOIN utilisateurs u ON m.sender_id = u.id\n' +
+    '       WHERE m.receiver_id = $1\n' +
+    '       AND m.is_read = false\n' +
+    '       AND m.deleted_for_user_id IS DISTINCT FROM $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )',
+  duration: '3ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:27:22 +0000] "GET /api/messages/unread-count HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '0ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '2ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as unread_count\n' +
+    '       FROM messages m\n' +
+    '       JOIN utilisateurs u ON m.sender_id = u.id\n' +
+    '       WHERE m.receiver_id = $1\n' +
+    '       AND m.is_read = false\n' +
+    '       AND m.deleted_for_user_id IS DISTINCT FROM $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )',
+  duration: '2ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:27:52 +0000] "GET /api/messages/unread-count HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '1ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '3ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as unread_count\n' +
+    '       FROM messages m\n' +
+    '       JOIN utilisateurs u ON m.sender_id = u.id\n' +
+    '       WHERE m.receiver_id = $1\n' +
+    '       AND m.is_read = false\n' +
+    '       AND m.deleted_for_user_id IS DISTINCT FROM $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )',
+  duration: '3ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:28:22 +0000] "GET /api/messages/unread-count HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '2ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '3ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as unread_count\n' +
+    '       FROM messages m\n' +
+    '       JOIN utilisateurs u ON m.sender_id = u.id\n' +
+    '       WHERE m.receiver_id = $1\n' +
+    '       AND m.is_read = false\n' +
+    '       AND m.deleted_for_user_id IS DISTINCT FROM $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )',
+  duration: '3ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:28:52 +0000] "GET /api/messages/unread-count HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+❌ Erreur upload Wasabi (tentative 1): null
+🔄 Nouvelle tentative dans 1000ms...
+🚀 Upload vers Wasabi (tentative 2): {
+  bucket: 'filactualiter',
+  keyName: 'videos/ad484113-4d1e-44df-bec5-c4891b59f3d1/1758695154479.mp4',
+  contentType: 'video/mp4',
+  size: 4633884
+}
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '1ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '5ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as unread_count\n' +
+    '       FROM messages m\n' +
+    '       JOIN utilisateurs u ON m.sender_id = u.id\n' +
+    '       WHERE m.receiver_id = $1\n' +
+    '       AND m.is_read = false\n' +
+    '       AND m.deleted_for_user_id IS DISTINCT FROM $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )',
+  duration: '2ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:29:22 +0000] "GET /api/messages/unread-count HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '2ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '2ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as unread_count\n' +
+    '       FROM messages m\n' +
+    '       JOIN utilisateurs u ON m.sender_id = u.id\n' +
+    '       WHERE m.receiver_id = $1\n' +
+    '       AND m.is_read = false\n' +
+    '       AND m.deleted_for_user_id IS DISTINCT FROM $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )',
+  duration: '3ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:29:52 +0000] "GET /api/messages/unread-count HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '2ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '4ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as unread_count\n' +
+    '       FROM messages m\n' +
+    '       JOIN utilisateurs u ON m.sender_id = u.id\n' +
+    '       WHERE m.receiver_id = $1\n' +
+    '       AND m.is_read = false\n' +
+    '       AND m.deleted_for_user_id IS DISTINCT FROM $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )',
+  duration: '3ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:30:22 +0000] "GET /api/messages/unread-count HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '1ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '1ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as unread_count\n' +
+    '       FROM messages m\n' +
+    '       JOIN utilisateurs u ON m.sender_id = u.id\n' +
+    '       WHERE m.receiver_id = $1\n' +
+    '       AND m.is_read = false\n' +
+    '       AND m.deleted_for_user_id IS DISTINCT FROM $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )',
+  duration: '1ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:30:52 +0000] "GET /api/messages/unread-count HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '1ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '2ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as unread_count\n' +
+    '       FROM messages m\n' +
+    '       JOIN utilisateurs u ON m.sender_id = u.id\n' +
+    '       WHERE m.receiver_id = $1\n' +
+    '       AND m.is_read = false\n' +
+    '       AND m.deleted_for_user_id IS DISTINCT FROM $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )',
+  duration: '2ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:31:22 +0000] "GET /api/messages/unread-count HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '1ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '1ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as unread_count\n' +
+    '       FROM messages m\n' +
+    '       JOIN utilisateurs u ON m.sender_id = u.id\n' +
+    '       WHERE m.receiver_id = $1\n' +
+    '       AND m.is_read = false\n' +
+    '       AND m.deleted_for_user_id IS DISTINCT FROM $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )',
+  duration: '1ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:31:52 +0000] "GET /api/messages/unread-count HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '2ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '2ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as unread_count\n' +
+    '       FROM messages m\n' +
+    '       JOIN utilisateurs u ON m.sender_id = u.id\n' +
+    '       WHERE m.receiver_id = $1\n' +
+    '       AND m.is_read = false\n' +
+    '       AND m.deleted_for_user_id IS DISTINCT FROM $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )',
+  duration: '3ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:32:22 +0000] "GET /api/messages/unread-count HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+❌ Erreur upload Wasabi (tentative 2): null
+❌ Erreur upload Wasabi vidéo: null
+🔄 Fallback vers stockage local: http://192.168.1.101:3001/uploads/videos/1758695551993-994785154.mp4
+💾 [API] Sauvegarde vidéo en base de données...
+💾 [API] Paramètres d'insertion: {
+  userId: 'ad484113-4d1e-44df-bec5-c4891b59f3d1',
+  videoUrl: 'http://192.168.1.101:3001/uploads/videos/1758695551993-994785154.mp4',
+  description: 'Friend',
+  co_author_id: null,
+  thumbnail_text: 'Ghhhh',
+  textPosition: { top: 0, left: 0 }
+}
+📌 Requête exécutée: {
+  text: 'INSERT INTO videos (utilisateur_id, url, description, co_author_id,\n' +
+    '                          thumbnail_text, thumbnail_text_position, thumbnail_url, width, height)\n' +
+    '       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)\n' +
+    '       RETURNING *',
+  duration: '10ms',
+  rows: 1
+}
+✅ [API] Vidéo sauvegardée avec succès: {
+  id: 'df35b367-c069-41d6-b4cf-0a2d4ecaf4ae',
+  url: 'http://192.168.1.101:3001/uploads/videos/1758695551993-994785154.mp4',
+  description: 'Friend',
+  thumbnail_url: null
+}
+🎉 [API] Upload vidéo terminé avec succès
+192.168.1.119 - - [24/Sep/2025:06:32:32 +0000] "POST /api/videos HTTP/1.1" 201 587 "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+🚀 Début upload vers Wasabi...
+📁 Fichier reçu: 1758695551489.mp4 Taille: 4633884
+🔑 KeyName: videos/1758695551489.mp4
+🪣 BucketType: undefined
+🚀 Upload vers Wasabi (tentative 1): {
+  bucket: 'filactualiter',
+  keyName: 'videos/1758695551489.mp4',
+  contentType: 'video/mp4',
+  size: 4633884
+}
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '1ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '3ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as unread_count\n' +
+    '       FROM messages m\n' +
+    '       JOIN utilisateurs u ON m.sender_id = u.id\n' +
+    '       WHERE m.receiver_id = $1\n' +
+    '       AND m.is_read = false\n' +
+    '       AND m.deleted_for_user_id IS DISTINCT FROM $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )',
+  duration: '3ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:32:52 +0000] "GET /api/messages/unread-count HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '3ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT u.*,\n' +
+    '              (SELECT COUNT(*) FROM followers WHERE following_id = u.id) as followers_count,\n' +
+    '              (SELECT COUNT(*) FROM followers WHERE follower_id = u.id) as following_count,\n' +
+    '              (SELECT COUNT(*) FROM photos WHERE utilisateur_id = u.id) as photos_count,\n' +
+    '              (SELECT COUNT(*) FROM videos WHERE utilisateur_id = u.id) as videos_count\n' +
+    '       FROM utilisateurs u\n' +
+    '       WHERE u.id = $1',
+  duration: '5ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:33:14 +0000] "GET /api/auth/me HTTP/1.1" 200 812 "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '0ms',
+  rows: 1
+}
+🎥 [API] Récupération des vidéos pour userId: ad484113-4d1e-44df-bec5-c4891b59f3d1, page: 1, limit: 20
+📌 Requête exécutée: {
+  text: 'SELECT EXISTS(SELECT 1 FROM blocages WHERE (bloqueur_id = $1 AND bloque_id = $2) OR (bloqueur_id = $2 AND bloque_id = $1))',
+  duration: '0ms',
+  rows: 1
+}
+📊 [API] Pagination: limit=20, offset=0
+📌 Requête exécutée: {
+  text: 'SELECT v.*, u.nom, u.prenom, u.username, u.photo as user_photo, u.badge_verified,\n' +
+    '              co_author.nom as co_author_nom, co_author.prenom as co_author_prenom,\n' +
+    '              co_author.username as co_author_username, co_author.photo as co_author_photo,\n' +
+    '              (SELECT COUNT(*) FROM commentaires WHERE video_id = v.id) as comment_count\n' +
+    '       FROM videos v\n' +
+    '       JOIN utilisateurs u ON v.utilisateur_id = u.id\n' +
+    '       LEFT JOIN utilisateurs co_author ON v.co_author_id = co_author.id\n' +
+    '       WHERE v.utilisateur_id = $1\n' +
+    '       ORDER BY v.date_creation DESC\n' +
+    '       LIMIT $2 OFFSET $3',
+  duration: '3ms',
+  rows: 2
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as total FROM videos WHERE utilisateur_id = $1',
+  duration: '2ms',
+  rows: 1
+}
+✅ [API] Vidéos trouvées: 2/2 pour userId: ad484113-4d1e-44df-bec5-c4891b59f3d1
+192.168.1.119 - - [24/Sep/2025:06:33:14 +0000] "GET /api/videos/user/ad484113-4d1e-44df-bec5-c4891b59f3d1 HTTP/1.1" 200 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '0ms',
+  rows: 1
+}
+📸 [API] Récupération des photos pour userId: ad484113-4d1e-44df-bec5-c4891b59f3d1, page: 1, limit: 20
+📌 Requête exécutée: {
+  text: 'SELECT EXISTS(SELECT 1 FROM blocages WHERE (bloqueur_id = $1 AND bloque_id = $2) OR (bloqueur_id = $2 AND bloque_id = $1))',
+  duration: '1ms',
+  rows: 1
+}
+📊 [API] Pagination: limit=20, offset=0
+📌 Requête exécutée: {
+  text: 'SELECT p.*, u.nom, u.prenom, u.username, u.photo as user_photo, u.badge_verified,\n' +
+    '              co_author.nom as co_author_nom, co_author.prenom as co_author_prenom,\n' +
+    '              co_author.username as co_author_username, co_author.photo as co_author_photo,\n' +
+    '              (SELECT COUNT(*) FROM commentaires WHERE photo_id = p.id) as comment_count,\n' +
+    '              CASE\n' +
+    '                WHEN $3::uuid IS NOT NULL THEN (\n' +
+    '                  SELECT COUNT(*) FROM photo_ratings WHERE photo_id = p.id AND user_id = $3\n' +
+    '                ) > 0\n' +
+    '                ELSE false\n' +
+    '              END as user_has_rated\n' +
+    '       FROM photos p\n' +
+    '       JOIN utilisateurs u ON p.utilisateur_id = u.id\n' +
+    '       LEFT JOIN utilisateurs co_author ON p.co_author_id = co_author.id\n' +
+    '       WHERE p.utilisateur_id = $1\n' +
+    '       ORDER BY p.date_creation DESC\n' +
+    '       LIMIT $2 OFFSET $4',
+  duration: '3ms',
+  rows: 14
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as total FROM photos WHERE utilisateur_id = $1',
+  duration: '1ms',
+  rows: 1
+}
+✅ [API] Photos trouvées: 14/14 pour userId: ad484113-4d1e-44df-bec5-c4891b59f3d1
+192.168.1.119 - - [24/Sep/2025:06:33:14 +0000] "GET /api/photos/user/ad484113-4d1e-44df-bec5-c4891b59f3d1 HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '2ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT u.id, u.nom, u.prenom, u.username, u.photo, u.badge_verified,\n' +
+    '              u.is_pro, u.categorie_pro, u.pays, f.date_creation,\n' +
+    '              (SELECT COUNT(*) FROM followers WHERE following_id = u.id) as followers_count,\n' +
+    '              (SELECT COUNT(*) > 0 FROM followers\n' +
+    '               WHERE follower_id = $1 AND following_id = u.id) as is_following\n' +
+    '       FROM followers f\n' +
+    '       JOIN utilisateurs u ON f.follower_id = u.id\n' +
+    '       WHERE f.following_id = $2\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )\n' +
+    '       ORDER BY f.date_creation DESC\n' +
+    '       LIMIT $3 OFFSET $4',
+  duration: '1ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as total\n' +
+    '       FROM followers f\n' +
+    '       JOIN utilisateurs u ON f.follower_id = u.id\n' +
+    '       WHERE f.following_id = $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $2\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $2\n' +
+    '       )',
+  duration: '1ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:33:14 +0000] "GET /api/follows/ad484113-4d1e-44df-bec5-c4891b59f3d1/followers HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '3ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT u.id, u.nom, u.prenom, u.username, u.photo, u.badge_verified,\n' +
+    '              u.is_pro, u.categorie_pro, u.pays, f.date_creation,\n' +
+    '              (SELECT COUNT(*) FROM followers WHERE following_id = u.id) as followers_count,\n' +
+    '              (SELECT COUNT(*) > 0 FROM followers\n' +
+    '               WHERE follower_id = $1 AND following_id = u.id) as is_following\n' +
+    '       FROM followers f\n' +
+    '       JOIN utilisateurs u ON f.following_id = u.id\n' +
+    '       WHERE f.follower_id = $2\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )\n' +
+    '       ORDER BY f.date_creation DESC\n' +
+    '       LIMIT $3 OFFSET $4',
+  duration: '2ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as total\n' +
+    '       FROM followers f\n' +
+    '       JOIN utilisateurs u ON f.following_id = u.id\n' +
+    '       WHERE f.follower_id = $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $2\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $2\n' +
+    '       )',
+  duration: '1ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:33:14 +0000] "GET /api/follows/ad484113-4d1e-44df-bec5-c4891b59f3d1/following HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '2ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT u.*,\n' +
+    '              (SELECT COUNT(*) FROM followers WHERE following_id = u.id) as followers_count,\n' +
+    '              (SELECT COUNT(*) FROM followers WHERE follower_id = u.id) as following_count,\n' +
+    '              (SELECT COUNT(*) FROM photos WHERE utilisateur_id = u.id) as photos_count,\n' +
+    '              (SELECT COUNT(*) FROM videos WHERE utilisateur_id = u.id) as videos_count\n' +
+    '       FROM utilisateurs u\n' +
+    '       WHERE u.id = $1',
+  duration: '3ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:33:17 +0000] "GET /api/auth/me HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '1ms',
+  rows: 1
+}
+🎥 [API] Récupération des vidéos pour userId: ad484113-4d1e-44df-bec5-c4891b59f3d1, page: 1, limit: 20
+📌 Requête exécutée: {
+  text: 'SELECT EXISTS(SELECT 1 FROM blocages WHERE (bloqueur_id = $1 AND bloque_id = $2) OR (bloqueur_id = $2 AND bloque_id = $1))',
+  duration: '1ms',
+  rows: 1
+}
+📊 [API] Pagination: limit=20, offset=0
+📌 Requête exécutée: {
+  text: 'SELECT v.*, u.nom, u.prenom, u.username, u.photo as user_photo, u.badge_verified,\n' +
+    '              co_author.nom as co_author_nom, co_author.prenom as co_author_prenom,\n' +
+    '              co_author.username as co_author_username, co_author.photo as co_author_photo,\n' +
+    '              (SELECT COUNT(*) FROM commentaires WHERE video_id = v.id) as comment_count\n' +
+    '       FROM videos v\n' +
+    '       JOIN utilisateurs u ON v.utilisateur_id = u.id\n' +
+    '       LEFT JOIN utilisateurs co_author ON v.co_author_id = co_author.id\n' +
+    '       WHERE v.utilisateur_id = $1\n' +
+    '       ORDER BY v.date_creation DESC\n' +
+    '       LIMIT $2 OFFSET $3',
+  duration: '1ms',
+  rows: 2
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as total FROM videos WHERE utilisateur_id = $1',
+  duration: '1ms',
+  rows: 1
+}
+✅ [API] Vidéos trouvées: 2/2 pour userId: ad484113-4d1e-44df-bec5-c4891b59f3d1
+192.168.1.119 - - [24/Sep/2025:06:33:17 +0000] "GET /api/videos/user/ad484113-4d1e-44df-bec5-c4891b59f3d1 HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '1ms',
+  rows: 1
+}
+📸 [API] Récupération des photos pour userId: ad484113-4d1e-44df-bec5-c4891b59f3d1, page: 1, limit: 20
+📌 Requête exécutée: {
+  text: 'SELECT EXISTS(SELECT 1 FROM blocages WHERE (bloqueur_id = $1 AND bloque_id = $2) OR (bloqueur_id = $2 AND bloque_id = $1))',
+  duration: '0ms',
+  rows: 1
+}
+📊 [API] Pagination: limit=20, offset=0
+📌 Requête exécutée: {
+  text: 'SELECT p.*, u.nom, u.prenom, u.username, u.photo as user_photo, u.badge_verified,\n' +
+    '              co_author.nom as co_author_nom, co_author.prenom as co_author_prenom,\n' +
+    '              co_author.username as co_author_username, co_author.photo as co_author_photo,\n' +
+    '              (SELECT COUNT(*) FROM commentaires WHERE photo_id = p.id) as comment_count,\n' +
+    '              CASE\n' +
+    '                WHEN $3::uuid IS NOT NULL THEN (\n' +
+    '                  SELECT COUNT(*) FROM photo_ratings WHERE photo_id = p.id AND user_id = $3\n' +
+    '                ) > 0\n' +
+    '                ELSE false\n' +
+    '              END as user_has_rated\n' +
+    '       FROM photos p\n' +
+    '       JOIN utilisateurs u ON p.utilisateur_id = u.id\n' +
+    '       LEFT JOIN utilisateurs co_author ON p.co_author_id = co_author.id\n' +
+    '       WHERE p.utilisateur_id = $1\n' +
+    '       ORDER BY p.date_creation DESC\n' +
+    '       LIMIT $2 OFFSET $4',
+  duration: '2ms',
+  rows: 14
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as total FROM photos WHERE utilisateur_id = $1',
+  duration: '0ms',
+  rows: 1
+}
+✅ [API] Photos trouvées: 14/14 pour userId: ad484113-4d1e-44df-bec5-c4891b59f3d1
+192.168.1.119 - - [24/Sep/2025:06:33:17 +0000] "GET /api/photos/user/ad484113-4d1e-44df-bec5-c4891b59f3d1 HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '2ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT u.id, u.nom, u.prenom, u.username, u.photo, u.badge_verified,\n' +
+    '              u.is_pro, u.categorie_pro, u.pays, f.date_creation,\n' +
+    '              (SELECT COUNT(*) FROM followers WHERE following_id = u.id) as followers_count,\n' +
+    '              (SELECT COUNT(*) > 0 FROM followers\n' +
+    '               WHERE follower_id = $1 AND following_id = u.id) as is_following\n' +
+    '       FROM followers f\n' +
+    '       JOIN utilisateurs u ON f.follower_id = u.id\n' +
+    '       WHERE f.following_id = $2\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )\n' +
+    '       ORDER BY f.date_creation DESC\n' +
+    '       LIMIT $3 OFFSET $4',
+  duration: '3ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as total\n' +
+    '       FROM followers f\n' +
+    '       JOIN utilisateurs u ON f.follower_id = u.id\n' +
+    '       WHERE f.following_id = $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $2\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $2\n' +
+    '       )',
+  duration: '2ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:33:17 +0000] "GET /api/follows/ad484113-4d1e-44df-bec5-c4891b59f3d1/followers HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '2ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT u.id, u.nom, u.prenom, u.username, u.photo, u.badge_verified,\n' +
+    '              u.is_pro, u.categorie_pro, u.pays, f.date_creation,\n' +
+    '              (SELECT COUNT(*) FROM followers WHERE following_id = u.id) as followers_count,\n' +
+    '              (SELECT COUNT(*) > 0 FROM followers\n' +
+    '               WHERE follower_id = $1 AND following_id = u.id) as is_following\n' +
+    '       FROM followers f\n' +
+    '       JOIN utilisateurs u ON f.following_id = u.id\n' +
+    '       WHERE f.follower_id = $2\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )\n' +
+    '       ORDER BY f.date_creation DESC\n' +
+    '       LIMIT $3 OFFSET $4',
+  duration: '4ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as total\n' +
+    '       FROM followers f\n' +
+    '       JOIN utilisateurs u ON f.following_id = u.id\n' +
+    '       WHERE f.follower_id = $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $2\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $2\n' +
+    '       )',
+  duration: '3ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:33:17 +0000] "GET /api/follows/ad484113-4d1e-44df-bec5-c4891b59f3d1/following HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '1ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '2ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as unread_count\n' +
+    '       FROM messages m\n' +
+    '       JOIN utilisateurs u ON m.sender_id = u.id\n' +
+    '       WHERE m.receiver_id = $1\n' +
+    '       AND m.is_read = false\n' +
+    '       AND m.deleted_for_user_id IS DISTINCT FROM $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )',
+  duration: '2ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:33:22 +0000] "GET /api/messages/unread-count HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+192.168.1.119 - - [24/Sep/2025:06:33:23 +0000] "POST /api/wasabi/upload-wasabi HTTP/1.1" - - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '2ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'UPDATE utilisateurs SET last_seen = NOW() WHERE id = $1',
+  duration: '6ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:33:23 +0000] "POST /api/users/status HTTP/1.1" 200 130 "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '2ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT u.*,\n' +
+    '              (SELECT COUNT(*) FROM followers WHERE following_id = u.id) as followers_count,\n' +
+    '              (SELECT COUNT(*) FROM followers WHERE follower_id = u.id) as following_count,\n' +
+    '              (SELECT COUNT(*) FROM photos WHERE utilisateur_id = u.id) as photos_count,\n' +
+    '              (SELECT COUNT(*) FROM videos WHERE utilisateur_id = u.id) as videos_count\n' +
+    '       FROM utilisateurs u\n' +
+    '       WHERE u.id = $1',
+  duration: '3ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:33:29 +0000] "GET /api/auth/me HTTP/1.1" 200 812 "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+Erreur: {
+  message: 'Non autorisé, pas de token',
+  stack: 'Error: Non autorisé, pas de token\n' +
+    '    at /home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/middleware/auth.js:37:11\n' +
+    '    at asyncUtilWrap (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express-async-handler/index.js:3:20)\n' +
+    '    at Layer.handle [as handle_request] (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/layer.js:95:5)\n' +
+    '    at next (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/route.js:149:13)\n' +
+    '    at Route.dispatch (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/route.js:119:3)\n' +
+    '    at Layer.handle [as handle_request] (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/layer.js:95:5)\n' +
+    '    at /home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:284:15\n' +
+    '    at param (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:365:14)\n' +
+    '    at param (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:376:14)\n' +
+    '    at Function.process_params (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:421:3)',
+  code: undefined,
+  statusCode: 401
+}
+192.168.1.119 - - [24/Sep/2025:06:33:29 +0000] "GET /api/stories/my-stories/ad484113-4d1e-44df-bec5-c4891b59f3d1 HTTP/1.1" 401 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+Erreur: {
+  message: 'Non autorisé, pas de token',
+  stack: 'Error: Non autorisé, pas de token\n' +
+    '    at /home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/middleware/auth.js:37:11\n' +
+    '    at asyncUtilWrap (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express-async-handler/index.js:3:20)\n' +
+    '    at Layer.handle [as handle_request] (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/layer.js:95:5)\n' +
+    '    at next (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/route.js:149:13)\n' +
+    '    at Route.dispatch (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/route.js:119:3)\n' +
+    '    at Layer.handle [as handle_request] (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/layer.js:95:5)\n' +
+    '    at /home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:284:15\n' +
+    '    at param (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:365:14)\n' +
+    '    at param (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:376:14)\n' +
+    '    at Function.process_params (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:421:3)',
+  code: undefined,
+  statusCode: 401
+}
+192.168.1.119 - - [24/Sep/2025:06:33:29 +0000] "GET /api/stories/following-stories/ad484113-4d1e-44df-bec5-c4891b59f3d1 HTTP/1.1" 401 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '8ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'UPDATE utilisateurs SET last_seen = NOW() WHERE id = $1',
+  duration: '11ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:33:29 +0000] "POST /api/users/status HTTP/1.1" 200 129 "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '9ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT u.*,\n' +
+    '              (SELECT COUNT(*) FROM followers WHERE following_id = u.id) as followers_count,\n' +
+    '              (SELECT COUNT(*) FROM followers WHERE follower_id = u.id) as following_count,\n' +
+    '              (SELECT COUNT(*) FROM photos WHERE utilisateur_id = u.id) as photos_count,\n' +
+    '              (SELECT COUNT(*) FROM videos WHERE utilisateur_id = u.id) as videos_count\n' +
+    '       FROM utilisateurs u\n' +
+    '       WHERE u.id = $1',
+  duration: '7ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:33:29 +0000] "GET /api/auth/me HTTP/1.1" 200 812 "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '9ms',
+  rows: 1
+}
+🎥 [API] Récupération des vidéos pour userId: ad484113-4d1e-44df-bec5-c4891b59f3d1, page: 1, limit: 20
+📌 Requête exécutée: {
+  text: 'SELECT EXISTS(SELECT 1 FROM blocages WHERE (bloqueur_id = $1 AND bloque_id = $2) OR (bloqueur_id = $2 AND bloque_id = $1))',
+  duration: '6ms',
+  rows: 1
+}
+📊 [API] Pagination: limit=20, offset=0
+📌 Requête exécutée: {
+  text: 'SELECT v.*, u.nom, u.prenom, u.username, u.photo as user_photo, u.badge_verified,\n' +
+    '              co_author.nom as co_author_nom, co_author.prenom as co_author_prenom,\n' +
+    '              co_author.username as co_author_username, co_author.photo as co_author_photo,\n' +
+    '              (SELECT COUNT(*) FROM commentaires WHERE video_id = v.id) as comment_count\n' +
+    '       FROM videos v\n' +
+    '       JOIN utilisateurs u ON v.utilisateur_id = u.id\n' +
+    '       LEFT JOIN utilisateurs co_author ON v.co_author_id = co_author.id\n' +
+    '       WHERE v.utilisateur_id = $1\n' +
+    '       ORDER BY v.date_creation DESC\n' +
+    '       LIMIT $2 OFFSET $3',
+  duration: '4ms',
+  rows: 2
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as total FROM videos WHERE utilisateur_id = $1',
+  duration: '7ms',
+  rows: 1
+}
+✅ [API] Vidéos trouvées: 2/2 pour userId: ad484113-4d1e-44df-bec5-c4891b59f3d1
+192.168.1.119 - - [24/Sep/2025:06:33:29 +0000] "GET /api/videos/user/ad484113-4d1e-44df-bec5-c4891b59f3d1 HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: 'SELECT s.*, u.nom, u.prenom, u.username, u.photo as user_photo, u.badge_verified,\n' +
+    '              CASE\n' +
+    '                WHEN $1::text IS NOT NULL AND $1::text = ANY(s.viewer_ids) THEN true\n' +
+    '                ELSE false\n' +
+    '              END as viewed_by_user\n' +
+    '       FROM stories s\n' +
+    '       JOIN utilisateurs u ON s.user_id = u.id\n' +
+    "       WHERE s.created_at > NOW() - INTERVAL '24 hours'\n" +
+    '       AND s.is_promoted = true\n' +
+    "       AND s.visibility = 'public'\n" +
+    '       AND ($1::text IS NULL OR s.user_id::text NOT IN (\n' +
+    '         SELECT bloque_id::text FROM blocages WHERE bloqueur_id::text = $1::text\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id::text FROM blocages WHERE bloque_id::text = $1::text\n' +
+    '       ))\n' +
+    '       ORDER BY s.created_at DESC',
+  duration: '103ms',
+  rows: 0
+}
+192.168.1.119 - - [24/Sep/2025:06:33:30 +0000] "GET /api/stories/promoted-stories HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '75ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '97ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as unread_count\n' +
+    '       FROM messages m\n' +
+    '       JOIN utilisateurs u ON m.sender_id = u.id\n' +
+    '       WHERE m.receiver_id = $1\n' +
+    '       AND m.is_read = false\n' +
+    '       AND m.deleted_for_user_id IS DISTINCT FROM $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )',
+  duration: '7ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:33:30 +0000] "GET /api/messages/unread-count HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: 'SELECT u.*,\n' +
+    '              (SELECT COUNT(*) FROM followers WHERE following_id = u.id) as followers_count,\n' +
+    '              (SELECT COUNT(*) FROM followers WHERE follower_id = u.id) as following_count,\n' +
+    '              (SELECT COUNT(*) FROM photos WHERE utilisateur_id = u.id) as photos_count,\n' +
+    '              (SELECT COUNT(*) FROM videos WHERE utilisateur_id = u.id) as videos_count\n' +
+    '       FROM utilisateurs u\n' +
+    '       WHERE u.id = $1',
+  duration: '14ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:33:30 +0000] "GET /api/auth/me HTTP/1.1" 200 812 "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '5ms',
+  rows: 1
+}
+📸 [API] Récupération des photos pour userId: ad484113-4d1e-44df-bec5-c4891b59f3d1, page: 1, limit: 20
+📌 Requête exécutée: {
+  text: 'SELECT EXISTS(SELECT 1 FROM blocages WHERE (bloqueur_id = $1 AND bloque_id = $2) OR (bloqueur_id = $2 AND bloque_id = $1))',
+  duration: '1ms',
+  rows: 1
+}
+📊 [API] Pagination: limit=20, offset=0
+📌 Requête exécutée: {
+  text: 'SELECT p.*, u.nom, u.prenom, u.username, u.photo as user_photo, u.badge_verified,\n' +
+    '              co_author.nom as co_author_nom, co_author.prenom as co_author_prenom,\n' +
+    '              co_author.username as co_author_username, co_author.photo as co_author_photo,\n' +
+    '              (SELECT COUNT(*) FROM commentaires WHERE photo_id = p.id) as comment_count,\n' +
+    '              CASE\n' +
+    '                WHEN $3::uuid IS NOT NULL THEN (\n' +
+    '                  SELECT COUNT(*) FROM photo_ratings WHERE photo_id = p.id AND user_id = $3\n' +
+    '                ) > 0\n' +
+    '                ELSE false\n' +
+    '              END as user_has_rated\n' +
+    '       FROM photos p\n' +
+    '       JOIN utilisateurs u ON p.utilisateur_id = u.id\n' +
+    '       LEFT JOIN utilisateurs co_author ON p.co_author_id = co_author.id\n' +
+    '       WHERE p.utilisateur_id = $1\n' +
+    '       ORDER BY p.date_creation DESC\n' +
+    '       LIMIT $2 OFFSET $4',
+  duration: '9ms',
+  rows: 14
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as total FROM photos WHERE utilisateur_id = $1',
+  duration: '1ms',
+  rows: 1
+}
+✅ [API] Photos trouvées: 14/14 pour userId: ad484113-4d1e-44df-bec5-c4891b59f3d1
+192.168.1.119 - - [24/Sep/2025:06:33:30 +0000] "GET /api/photos/user/ad484113-4d1e-44df-bec5-c4891b59f3d1 HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '1ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT u.id, u.nom, u.prenom, u.username, u.photo, u.badge_verified,\n' +
+    '              u.is_pro, u.categorie_pro, u.pays, f.date_creation,\n' +
+    '              (SELECT COUNT(*) FROM followers WHERE following_id = u.id) as followers_count,\n' +
+    '              (SELECT COUNT(*) > 0 FROM followers\n' +
+    '               WHERE follower_id = $1 AND following_id = u.id) as is_following\n' +
+    '       FROM followers f\n' +
+    '       JOIN utilisateurs u ON f.follower_id = u.id\n' +
+    '       WHERE f.following_id = $2\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )\n' +
+    '       ORDER BY f.date_creation DESC\n' +
+    '       LIMIT $3 OFFSET $4',
+  duration: '2ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as total\n' +
+    '       FROM followers f\n' +
+    '       JOIN utilisateurs u ON f.follower_id = u.id\n' +
+    '       WHERE f.following_id = $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $2\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $2\n' +
+    '       )',
+  duration: '2ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:33:30 +0000] "GET /api/follows/ad484113-4d1e-44df-bec5-c4891b59f3d1/followers HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '1ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT u.id, u.nom, u.prenom, u.username, u.photo, u.badge_verified,\n' +
+    '              u.is_pro, u.categorie_pro, u.pays, f.date_creation,\n' +
+    '              (SELECT COUNT(*) FROM followers WHERE following_id = u.id) as followers_count,\n' +
+    '              (SELECT COUNT(*) > 0 FROM followers\n' +
+    '               WHERE follower_id = $1 AND following_id = u.id) as is_following\n' +
+    '       FROM followers f\n' +
+    '       JOIN utilisateurs u ON f.following_id = u.id\n' +
+    '       WHERE f.follower_id = $2\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )\n' +
+    '       ORDER BY f.date_creation DESC\n' +
+    '       LIMIT $3 OFFSET $4',
+  duration: '2ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as total\n' +
+    '       FROM followers f\n' +
+    '       JOIN utilisateurs u ON f.following_id = u.id\n' +
+    '       WHERE f.follower_id = $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $2\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $2\n' +
+    '       )',
+  duration: '1ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:33:30 +0000] "GET /api/follows/ad484113-4d1e-44df-bec5-c4891b59f3d1/following HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '2ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT u.*,\n' +
+    '              (SELECT COUNT(*) FROM followers WHERE following_id = u.id) as followers_count,\n' +
+    '              (SELECT COUNT(*) FROM followers WHERE follower_id = u.id) as following_count,\n' +
+    '              (SELECT COUNT(*) FROM photos WHERE utilisateur_id = u.id) as photos_count,\n' +
+    '              (SELECT COUNT(*) FROM videos WHERE utilisateur_id = u.id) as videos_count\n' +
+    '       FROM utilisateurs u\n' +
+    '       WHERE u.id = $1',
+  duration: '4ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:33:30 +0000] "GET /api/auth/me HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '1ms',
+  rows: 1
+}
+🎥 [API] Récupération des vidéos pour userId: ad484113-4d1e-44df-bec5-c4891b59f3d1, page: 1, limit: 20
+📌 Requête exécutée: {
+  text: 'SELECT EXISTS(SELECT 1 FROM blocages WHERE (bloqueur_id = $1 AND bloque_id = $2) OR (bloqueur_id = $2 AND bloque_id = $1))',
+  duration: '1ms',
+  rows: 1
+}
+📊 [API] Pagination: limit=20, offset=0
+📌 Requête exécutée: {
+  text: 'SELECT v.*, u.nom, u.prenom, u.username, u.photo as user_photo, u.badge_verified,\n' +
+    '              co_author.nom as co_author_nom, co_author.prenom as co_author_prenom,\n' +
+    '              co_author.username as co_author_username, co_author.photo as co_author_photo,\n' +
+    '              (SELECT COUNT(*) FROM commentaires WHERE video_id = v.id) as comment_count\n' +
+    '       FROM videos v\n' +
+    '       JOIN utilisateurs u ON v.utilisateur_id = u.id\n' +
+    '       LEFT JOIN utilisateurs co_author ON v.co_author_id = co_author.id\n' +
+    '       WHERE v.utilisateur_id = $1\n' +
+    '       ORDER BY v.date_creation DESC\n' +
+    '       LIMIT $2 OFFSET $3',
+  duration: '2ms',
+  rows: 2
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as total FROM videos WHERE utilisateur_id = $1',
+  duration: '2ms',
+  rows: 1
+}
+✅ [API] Vidéos trouvées: 2/2 pour userId: ad484113-4d1e-44df-bec5-c4891b59f3d1
+192.168.1.119 - - [24/Sep/2025:06:33:30 +0000] "GET /api/videos/user/ad484113-4d1e-44df-bec5-c4891b59f3d1 HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '2ms',
+  rows: 1
+}
+📸 [API] Récupération des photos pour userId: ad484113-4d1e-44df-bec5-c4891b59f3d1, page: 1, limit: 20
+📌 Requête exécutée: {
+  text: 'SELECT EXISTS(SELECT 1 FROM blocages WHERE (bloqueur_id = $1 AND bloque_id = $2) OR (bloqueur_id = $2 AND bloque_id = $1))',
+  duration: '3ms',
+  rows: 1
+}
+📊 [API] Pagination: limit=20, offset=0
+📌 Requête exécutée: {
+  text: 'SELECT p.*, u.nom, u.prenom, u.username, u.photo as user_photo, u.badge_verified,\n' +
+    '              co_author.nom as co_author_nom, co_author.prenom as co_author_prenom,\n' +
+    '              co_author.username as co_author_username, co_author.photo as co_author_photo,\n' +
+    '              (SELECT COUNT(*) FROM commentaires WHERE photo_id = p.id) as comment_count,\n' +
+    '              CASE\n' +
+    '                WHEN $3::uuid IS NOT NULL THEN (\n' +
+    '                  SELECT COUNT(*) FROM photo_ratings WHERE photo_id = p.id AND user_id = $3\n' +
+    '                ) > 0\n' +
+    '                ELSE false\n' +
+    '              END as user_has_rated\n' +
+    '       FROM photos p\n' +
+    '       JOIN utilisateurs u ON p.utilisateur_id = u.id\n' +
+    '       LEFT JOIN utilisateurs co_author ON p.co_author_id = co_author.id\n' +
+    '       WHERE p.utilisateur_id = $1\n' +
+    '       ORDER BY p.date_creation DESC\n' +
+    '       LIMIT $2 OFFSET $4',
+  duration: '5ms',
+  rows: 14
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as total FROM photos WHERE utilisateur_id = $1',
+  duration: '2ms',
+  rows: 1
+}
+✅ [API] Photos trouvées: 14/14 pour userId: ad484113-4d1e-44df-bec5-c4891b59f3d1
+192.168.1.119 - - [24/Sep/2025:06:33:30 +0000] "GET /api/photos/user/ad484113-4d1e-44df-bec5-c4891b59f3d1 HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '1ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT u.id, u.nom, u.prenom, u.username, u.photo, u.badge_verified,\n' +
+    '              u.is_pro, u.categorie_pro, u.pays, f.date_creation,\n' +
+    '              (SELECT COUNT(*) FROM followers WHERE following_id = u.id) as followers_count,\n' +
+    '              (SELECT COUNT(*) > 0 FROM followers\n' +
+    '               WHERE follower_id = $1 AND following_id = u.id) as is_following\n' +
+    '       FROM followers f\n' +
+    '       JOIN utilisateurs u ON f.follower_id = u.id\n' +
+    '       WHERE f.following_id = $2\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )\n' +
+    '       ORDER BY f.date_creation DESC\n' +
+    '       LIMIT $3 OFFSET $4',
+  duration: '1ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as total\n' +
+    '       FROM followers f\n' +
+    '       JOIN utilisateurs u ON f.follower_id = u.id\n' +
+    '       WHERE f.following_id = $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $2\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $2\n' +
+    '       )',
+  duration: '1ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:33:30 +0000] "GET /api/follows/ad484113-4d1e-44df-bec5-c4891b59f3d1/followers HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '1ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT u.id, u.nom, u.prenom, u.username, u.photo, u.badge_verified,\n' +
+    '              u.is_pro, u.categorie_pro, u.pays, f.date_creation,\n' +
+    '              (SELECT COUNT(*) FROM followers WHERE following_id = u.id) as followers_count,\n' +
+    '              (SELECT COUNT(*) > 0 FROM followers\n' +
+    '               WHERE follower_id = $1 AND following_id = u.id) as is_following\n' +
+    '       FROM followers f\n' +
+    '       JOIN utilisateurs u ON f.following_id = u.id\n' +
+    '       WHERE f.follower_id = $2\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )\n' +
+    '       ORDER BY f.date_creation DESC\n' +
+    '       LIMIT $3 OFFSET $4',
+  duration: '2ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as total\n' +
+    '       FROM followers f\n' +
+    '       JOIN utilisateurs u ON f.following_id = u.id\n' +
+    '       WHERE f.follower_id = $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $2\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $2\n' +
+    '       )',
+  duration: '1ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:33:30 +0000] "GET /api/follows/ad484113-4d1e-44df-bec5-c4891b59f3d1/following HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '2ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '1ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as unread_count\n' +
+    '       FROM messages m\n' +
+    '       JOIN utilisateurs u ON m.sender_id = u.id\n' +
+    '       WHERE m.receiver_id = $1\n' +
+    '       AND m.is_read = false\n' +
+    '       AND m.deleted_for_user_id IS DISTINCT FROM $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )',
+  duration: '1ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:33:59 +0000] "GET /api/messages/unread-count HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '0ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '3ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as unread_count\n' +
+    '       FROM messages m\n' +
+    '       JOIN utilisateurs u ON m.sender_id = u.id\n' +
+    '       WHERE m.receiver_id = $1\n' +
+    '       AND m.is_read = false\n' +
+    '       AND m.deleted_for_user_id IS DISTINCT FROM $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )',
+  duration: '4ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:34:29 +0000] "GET /api/messages/unread-count HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '0ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '0ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as unread_count\n' +
+    '       FROM messages m\n' +
+    '       JOIN utilisateurs u ON m.sender_id = u.id\n' +
+    '       WHERE m.receiver_id = $1\n' +
+    '       AND m.is_read = false\n' +
+    '       AND m.deleted_for_user_id IS DISTINCT FROM $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )',
+  duration: '1ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:34:59 +0000] "GET /api/messages/unread-count HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '2ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '5ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as unread_count\n' +
+    '       FROM messages m\n' +
+    '       JOIN utilisateurs u ON m.sender_id = u.id\n' +
+    '       WHERE m.receiver_id = $1\n' +
+    '       AND m.is_read = false\n' +
+    '       AND m.deleted_for_user_id IS DISTINCT FROM $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )',
+  duration: '3ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:35:29 +0000] "GET /api/messages/unread-count HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '2ms',
+  rows: 0
+}
+❌ Erreur upload Wasabi (tentative 1): null
+🔄 Nouvelle tentative dans 1000ms...
+🚀 Upload vers Wasabi (tentative 2): {
+  bucket: 'filactualiter',
+  keyName: 'videos/1758695551489.mp4',
+  contentType: 'video/mp4',
+  size: 4633884
+}
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '3ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as unread_count\n' +
+    '       FROM messages m\n' +
+    '       JOIN utilisateurs u ON m.sender_id = u.id\n' +
+    '       WHERE m.receiver_id = $1\n' +
+    '       AND m.is_read = false\n' +
+    '       AND m.deleted_for_user_id IS DISTINCT FROM $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )',
+  duration: '3ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:35:59 +0000] "GET /api/messages/unread-count HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '1ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '2ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as unread_count\n' +
+    '       FROM messages m\n' +
+    '       JOIN utilisateurs u ON m.sender_id = u.id\n' +
+    '       WHERE m.receiver_id = $1\n' +
+    '       AND m.is_read = false\n' +
+    '       AND m.deleted_for_user_id IS DISTINCT FROM $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )',
+  duration: '3ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:36:29 +0000] "GET /api/messages/unread-count HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '1ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '2ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as unread_count\n' +
+    '       FROM messages m\n' +
+    '       JOIN utilisateurs u ON m.sender_id = u.id\n' +
+    '       WHERE m.receiver_id = $1\n' +
+    '       AND m.is_read = false\n' +
+    '       AND m.deleted_for_user_id IS DISTINCT FROM $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )',
+  duration: '3ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:36:59 +0000] "GET /api/messages/unread-count HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+Erreur: {
+  message: 'Non trouvé - /api/videos',
+  stack: 'Error: Non trouvé - /api/videos\n' +
+    '    at notFound (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/middleware/errorHandler.js:2:17)\n' +
+    '    at Layer.handle [as handle_request] (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/layer.js:95:5)\n' +
+    '    at trim_prefix (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:328:13)\n' +
+    '    at /home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:286:9\n' +
+    '    at Function.process_params (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:346:12)\n' +
+    '    at next (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:280:10)\n' +
+    '    at /home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:646:15\n' +
+    '    at next (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:265:14)\n' +
+    '    at Function.handle (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:175:3)\n' +
+    '    at router (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:47:12)',
+  code: undefined,
+  statusCode: 404
+}
+127.0.0.1 - - [24/Sep/2025:06:37:01 +0000] "GET /api/videos HTTP/1.1" 404 2584 "-" "curl/7.81.0"
+Erreur: {
+  message: 'Non trouvé - /api/videos',
+  stack: 'Error: Non trouvé - /api/videos\n' +
+    '    at notFound (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/middleware/errorHandler.js:2:17)\n' +
+    '    at Layer.handle [as handle_request] (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/layer.js:95:5)\n' +
+    '    at trim_prefix (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:328:13)\n' +
+    '    at /home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:286:9\n' +
+    '    at Function.process_params (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:346:12)\n' +
+    '    at next (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:280:10)\n' +
+    '    at /home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:646:15\n' +
+    '    at next (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:265:14)\n' +
+    '    at Function.handle (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:175:3)\n' +
+    '    at router (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:47:12)',
+  code: undefined,
+  statusCode: 404
+}
+127.0.0.1 - - [24/Sep/2025:06:37:01 +0000] "GET /api/videos HTTP/1.1" 404 2584 "-" "curl/7.81.0"
+Erreur: {
+  message: 'Non trouvé - /api/videos',
+  stack: 'Error: Non trouvé - /api/videos\n' +
+    '    at notFound (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/middleware/errorHandler.js:2:17)\n' +
+    '    at Layer.handle [as handle_request] (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/layer.js:95:5)\n' +
+    '    at trim_prefix (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:328:13)\n' +
+    '    at /home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:286:9\n' +
+    '    at Function.process_params (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:346:12)\n' +
+    '    at next (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:280:10)\n' +
+    '    at /home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:646:15\n' +
+    '    at next (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:265:14)\n' +
+    '    at Function.handle (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:175:3)\n' +
+    '    at router (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:47:12)',
+  code: undefined,
+  statusCode: 404
+}
+127.0.0.1 - - [24/Sep/2025:06:37:15 +0000] "GET /api/videos HTTP/1.1" 404 2584 "-" "curl/7.81.0"
+Erreur: {
+  message: 'Non trouvé - /api/videos',
+  stack: 'Error: Non trouvé - /api/videos\n' +
+    '    at notFound (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/middleware/errorHandler.js:2:17)\n' +
+    '    at Layer.handle [as handle_request] (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/layer.js:95:5)\n' +
+    '    at trim_prefix (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:328:13)\n' +
+    '    at /home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:286:9\n' +
+    '    at Function.process_params (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:346:12)\n' +
+    '    at next (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:280:10)\n' +
+    '    at /home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:646:15\n' +
+    '    at next (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:265:14)\n' +
+    '    at Function.handle (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:175:3)\n' +
+    '    at router (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1 (copie)/chatworld-backend/node_modules/express/lib/router/index.js:47:12)',
+  code: undefined,
+  statusCode: 404
+}
+127.0.0.1 - - [24/Sep/2025:06:37:15 +0000] "GET /api/videos HTTP/1.1" 404 2584 "-" "curl/7.81.0"
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '0ms',
+  rows: 0
+}
+🎥 [API] Récupération des vidéos pour userId: 1, page: 1, limit: 20
+❌ [API] ID utilisateur invalide: 1
+127.0.0.1 - - [24/Sep/2025:06:37:25 +0000] "GET /api/videos/user/1 HTTP/1.1" 400 53 "-" "curl/7.81.0"
+🎥 [API] Récupération des vidéos pour userId: 1, page: 1, limit: 20
+❌ [API] ID utilisateur invalide: 1
+127.0.0.1 - - [24/Sep/2025:06:37:26 +0000] "GET /api/videos/user/1 HTTP/1.1" 400 53 "-" "curl/7.81.0"
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '3ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as unread_count\n' +
+    '       FROM messages m\n' +
+    '       JOIN utilisateurs u ON m.sender_id = u.id\n' +
+    '       WHERE m.receiver_id = $1\n' +
+    '       AND m.is_read = false\n' +
+    '       AND m.deleted_for_user_id IS DISTINCT FROM $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )',
+  duration: '3ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:37:29 +0000] "GET /api/messages/unread-count HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '1ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '2ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as unread_count\n' +
+    '       FROM messages m\n' +
+    '       JOIN utilisateurs u ON m.sender_id = u.id\n' +
+    '       WHERE m.receiver_id = $1\n' +
+    '       AND m.is_read = false\n' +
+    '       AND m.deleted_for_user_id IS DISTINCT FROM $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )',
+  duration: '2ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:37:59 +0000] "GET /api/messages/unread-count HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '1ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '2ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as unread_count\n' +
+    '       FROM messages m\n' +
+    '       JOIN utilisateurs u ON m.sender_id = u.id\n' +
+    '       WHERE m.receiver_id = $1\n' +
+    '       AND m.is_read = false\n' +
+    '       AND m.deleted_for_user_id IS DISTINCT FROM $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )',
+  duration: '3ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:38:29 +0000] "GET /api/messages/unread-count HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '1ms',
+  rows: 0
+}
+✅ Reconnexion Wasabi réussie!
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '4ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as unread_count\n' +
+    '       FROM messages m\n' +
+    '       JOIN utilisateurs u ON m.sender_id = u.id\n' +
+    '       WHERE m.receiver_id = $1\n' +
+    '       AND m.is_read = false\n' +
+    '       AND m.deleted_for_user_id IS DISTINCT FROM $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )',
+  duration: '3ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:38:59 +0000] "GET /api/messages/unread-count HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+❌ Erreur upload Wasabi (tentative 2): null
+❌ Erreur upload Wasabi: AggregateError [ETIMEDOUT]: 
+    at internalConnectMultiple (node:net:1122:18)
+    at internalConnectMultiple (node:net:1190:5)
+    at Timeout.internalConnectMultipleTimeout (node:net:1716:5)
+    at listOnTimeout (node:internal/timers:583:11)
+    at process.processTimers (node:internal/timers:519:7) {
+  code: 'TimeoutError',
+  message: null,
+  time: 2025-09-24T06:39:09.680Z,
+  region: 'eu-west-2',
+  hostname: 's3.eu-west-2.wasabisys.com',
+  retryable: true,
+  [errors]: [
+    Error: connect ETIMEDOUT 130.117.185.100:443
+        at createConnectionError (node:net:1652:14)
+        at Timeout.internalConnectMultipleTimeout (node:net:1711:38)
+        at listOnTimeout (node:internal/timers:583:11)
+        at process.processTimers (node:internal/timers:519:7) {
+      errno: -110,
+      code: 'ETIMEDOUT',
+      syscall: 'connect',
+      address: '130.117.185.100',
+      port: 443
+    },
+    Error: connect ENETUNREACH 64:ff9b::8275:b967:443 - Local (:::0)
+        at internalConnectMultiple (node:net:1186:16)
+        at Timeout.internalConnectMultipleTimeout (node:net:1716:5)
+        at listOnTimeout (node:internal/timers:583:11)
+        at process.processTimers (node:internal/timers:519:7) {
+      errno: -101,
+      code: 'ENETUNREACH',
+      syscall: 'connect',
+      address: '64:ff9b::8275:b967',
+      port: 443
+    },
+    Error: connect ETIMEDOUT 130.117.185.105:443
+        at createConnectionError (node:net:1652:14)
+        at Timeout.internalConnectMultipleTimeout (node:net:1711:38)
+        at listOnTimeout (node:internal/timers:583:11)
+        at process.processTimers (node:internal/timers:519:7) {
+      errno: -110,
+      code: 'ETIMEDOUT',
+      syscall: 'connect',
+      address: '130.117.185.105',
+      port: 443
+    },
+    Error: connect ENETUNREACH 64:ff9b::8275:b966:443 - Local (:::0)
+        at internalConnectMultiple (node:net:1186:16)
+        at Timeout.internalConnectMultipleTimeout (node:net:1716:5)
+        at listOnTimeout (node:internal/timers:583:11)
+        at process.processTimers (node:internal/timers:519:7) {
+      errno: -101,
+      code: 'ENETUNREACH',
+      syscall: 'connect',
+      address: '64:ff9b::8275:b966',
+      port: 443
+    },
+    Error: connect ETIMEDOUT 130.117.185.104:443
+        at createConnectionError (node:net:1652:14)
+        at Timeout.internalConnectMultipleTimeout (node:net:1711:38)
+        at listOnTimeout (node:internal/timers:583:11)
+        at process.processTimers (node:internal/timers:519:7) {
+      errno: -110,
+      code: 'ETIMEDOUT',
+      syscall: 'connect',
+      address: '130.117.185.104',
+      port: 443
+    },
+    Error: connect ENETUNREACH 64:ff9b::8275:b964:443 - Local (:::0)
+        at internalConnectMultiple (node:net:1186:16)
+        at Timeout.internalConnectMultipleTimeout (node:net:1716:5)
+        at listOnTimeout (node:internal/timers:583:11)
+        at process.processTimers (node:internal/timers:519:7) {
+      errno: -101,
+      code: 'ENETUNREACH',
+      syscall: 'connect',
+      address: '64:ff9b::8275:b964',
+      port: 443
+    },
+    Error: connect ETIMEDOUT 130.117.185.103:443
+        at createConnectionError (node:net:1652:14)
+        at Timeout.internalConnectMultipleTimeout (node:net:1711:38)
+        at listOnTimeout (node:internal/timers:583:11)
+        at process.processTimers (node:internal/timers:519:7) {
+      errno: -110,
+      code: 'ETIMEDOUT',
+      syscall: 'connect',
+      address: '130.117.185.103',
+      port: 443
+    },
+    Error: connect ENETUNREACH 64:ff9b::8275:b965:443 - Local (:::0)
+        at internalConnectMultiple (node:net:1186:16)
+        at Timeout.internalConnectMultipleTimeout (node:net:1716:5)
+        at listOnTimeout (node:internal/timers:583:11)
+        at process.processTimers (node:internal/timers:519:7) {
+      errno: -101,
+      code: 'ENETUNREACH',
+      syscall: 'connect',
+      address: '64:ff9b::8275:b965',
+      port: 443
+    },
+    Error: connect ETIMEDOUT 130.117.185.102:443
+        at createConnectionError (node:net:1652:14)
+        at Timeout.internalConnectMultipleTimeout (node:net:1711:38)
+        at listOnTimeout (node:internal/timers:583:11)
+        at process.processTimers (node:internal/timers:519:7) {
+      errno: -110,
+      code: 'ETIMEDOUT',
+      syscall: 'connect',
+      address: '130.117.185.102',
+      port: 443
+    },
+    Error: connect ENETUNREACH 64:ff9b::8275:b969:443 - Local (:::0)
+        at internalConnectMultiple (node:net:1186:16)
+        at Timeout.internalConnectMultipleTimeout (node:net:1716:5)
+        at listOnTimeout (node:internal/timers:583:11)
+        at process.processTimers (node:internal/timers:519:7) {
+      errno: -101,
+      code: 'ENETUNREACH',
+      syscall: 'connect',
+      address: '64:ff9b::8275:b969',
+      port: 443
+    },
+    Error: connect ETIMEDOUT 130.117.185.101:443
+        at createConnectionError (node:net:1652:14)
+        at Timeout.internalConnectMultipleTimeout (node:net:1711:38)
+        at listOnTimeout (node:internal/timers:583:11)
+        at process.processTimers (node:internal/timers:519:7) {
+      errno: -110,
+      code: 'ETIMEDOUT',
+      syscall: 'connect',
+      address: '130.117.185.101',
+      port: 443
+    },
+    Error: connect ENETUNREACH 64:ff9b::8275:b968:443 - Local (:::0)
+        at internalConnectMultiple (node:net:1186:16)
+        at Timeout.internalConnectMultipleTimeout (node:net:1716:5)
+        at listOnTimeout (node:internal/timers:583:11)
+        at process.processTimers (node:internal/timers:519:7) {
+      errno: -101,
+      code: 'ENETUNREACH',
+      syscall: 'connect',
+      address: '64:ff9b::8275:b968',
+      port: 443
+    }
+  ]
+}
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '2ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '4ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as unread_count\n' +
+    '       FROM messages m\n' +
+    '       JOIN utilisateurs u ON m.sender_id = u.id\n' +
+    '       WHERE m.receiver_id = $1\n' +
+    '       AND m.is_read = false\n' +
+    '       AND m.deleted_for_user_id IS DISTINCT FROM $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )',
+  duration: '3ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:39:29 +0000] "GET /api/messages/unread-count HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '1ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '2ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as unread_count\n' +
+    '       FROM messages m\n' +
+    '       JOIN utilisateurs u ON m.sender_id = u.id\n' +
+    '       WHERE m.receiver_id = $1\n' +
+    '       AND m.is_read = false\n' +
+    '       AND m.deleted_for_user_id IS DISTINCT FROM $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )',
+  duration: '2ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:39:59 +0000] "GET /api/messages/unread-count HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '2ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '1ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as unread_count\n' +
+    '       FROM messages m\n' +
+    '       JOIN utilisateurs u ON m.sender_id = u.id\n' +
+    '       WHERE m.receiver_id = $1\n' +
+    '       AND m.is_read = false\n' +
+    '       AND m.deleted_for_user_id IS DISTINCT FROM $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )',
+  duration: '2ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:40:29 +0000] "GET /api/messages/unread-count HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '0ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '2ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as unread_count\n' +
+    '       FROM messages m\n' +
+    '       JOIN utilisateurs u ON m.sender_id = u.id\n' +
+    '       WHERE m.receiver_id = $1\n' +
+    '       AND m.is_read = false\n' +
+    '       AND m.deleted_for_user_id IS DISTINCT FROM $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )',
+  duration: '3ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:40:59 +0000] "GET /api/messages/unread-count HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '1ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '1ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as unread_count\n' +
+    '       FROM messages m\n' +
+    '       JOIN utilisateurs u ON m.sender_id = u.id\n' +
+    '       WHERE m.receiver_id = $1\n' +
+    '       AND m.is_read = false\n' +
+    '       AND m.deleted_for_user_id IS DISTINCT FROM $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )',
+  duration: '1ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:41:29 +0000] "GET /api/messages/unread-count HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '0ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '3ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as unread_count\n' +
+    '       FROM messages m\n' +
+    '       JOIN utilisateurs u ON m.sender_id = u.id\n' +
+    '       WHERE m.receiver_id = $1\n' +
+    '       AND m.is_read = false\n' +
+    '       AND m.deleted_for_user_id IS DISTINCT FROM $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )',
+  duration: '2ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:41:59 +0000] "GET /api/messages/unread-count HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '1ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '2ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as unread_count\n' +
+    '       FROM messages m\n' +
+    '       JOIN utilisateurs u ON m.sender_id = u.id\n' +
+    '       WHERE m.receiver_id = $1\n' +
+    '       AND m.is_read = false\n' +
+    '       AND m.deleted_for_user_id IS DISTINCT FROM $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )',
+  duration: '2ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:42:29 +0000] "GET /api/messages/unread-count HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '1ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '2ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as unread_count\n' +
+    '       FROM messages m\n' +
+    '       JOIN utilisateurs u ON m.sender_id = u.id\n' +
+    '       WHERE m.receiver_id = $1\n' +
+    '       AND m.is_read = false\n' +
+    '       AND m.deleted_for_user_id IS DISTINCT FROM $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )',
+  duration: '2ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:42:59 +0000] "GET /api/messages/unread-count HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '2ms',
+  rows: 1
+}
+🎥 [API] Début upload vidéo...
+🎥 [API] Données reçues: {
+  user: 'ad484113-4d1e-44df-bec5-c4891b59f3d1',
+  file: 'video-05f84932-2cbe-4ddd-b3c8-6c5193d40d4e.mp4 (5508842 bytes)',
+  body: [Object: null prototype] {
+    description: '😹',
+    thumbnail_text: 'Cffff',
+    thumbnail_text_position: '{"top":0,"left":0}'
+  }
+}
+🎥 [API] Paramètres traités: {
+  description: '😹',
+  co_author_id: undefined,
+  thumbnail_text: 'Cffff',
+  thumbnail_text_position: '{"top":0,"left":0}'
+}
+🚀 Upload vidéo vers Wasabi...
+📹 Upload vidéo vers Wasabi...
+🚀 Upload vers Wasabi (tentative 1): {
+  bucket: 'filactualiter',
+  keyName: 'videos/ad484113-4d1e-44df-bec5-c4891b59f3d1/1758696187020.mp4',
+  contentType: 'video/quicktime',
+  size: 5508842
+}
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '2ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '3ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as unread_count\n' +
+    '       FROM messages m\n' +
+    '       JOIN utilisateurs u ON m.sender_id = u.id\n' +
+    '       WHERE m.receiver_id = $1\n' +
+    '       AND m.is_read = false\n' +
+    '       AND m.deleted_for_user_id IS DISTINCT FROM $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )',
+  duration: '3ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:43:29 +0000] "GET /api/messages/unread-count HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+✅ Upload Wasabi réussi: https://s3.eu-west-2.wasabisys.com/filactualiter/videos/ad484113-4d1e-44df-bec5-c4891b59f3d1/1758696187020.mp4
+🌐 URL signée générée: https://s3.eu-west-2.wasabisys.com/filactualiter/videos/ad484113-4d1e-44df-bec5-c4891b59f3d1/1758696187020.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=8M51AVFB6BZ3QB241IOP%2F20250924%2Feu-west-2%2Fs3%2Faws4_request&X-Amz-Date=20250924T064335Z&X-Amz-Expires=604800&X-Amz-Signature=145a6286b5cc29e2ca4d3e02c440dd6457a085a9c2f8dc2523d1f75fbe71997b&X-Amz-SignedHeaders=host
+✅ Vidéo uploadée vers Wasabi: https://s3.eu-west-2.wasabisys.com/filactualiter/videos/ad484113-4d1e-44df-bec5-c4891b59f3d1/1758696187020.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=8M51AVFB6BZ3QB241IOP%2F20250924%2Feu-west-2%2Fs3%2Faws4_request&X-Amz-Date=20250924T064335Z&X-Amz-Expires=604800&X-Amz-Signature=145a6286b5cc29e2ca4d3e02c440dd6457a085a9c2f8dc2523d1f75fbe71997b&X-Amz-SignedHeaders=host
+💾 [API] Sauvegarde vidéo en base de données...
+💾 [API] Paramètres d'insertion: {
+  userId: 'ad484113-4d1e-44df-bec5-c4891b59f3d1',
+  videoUrl: 'https://s3.eu-west-2.wasabisys.com/filactualiter/videos/ad484113-4d1e-44df-bec5-c4891b59f3d1/1758696187020.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=8M51AVFB6BZ3QB241IOP%2F20250924%2Feu-west-2%2Fs3%2Faws4_request&X-Amz-Date=20250924T064335Z&X-Amz-Expires=604800&X-Amz-Signature=145a6286b5cc29e2ca4d3e02c440dd6457a085a9c2f8dc2523d1f75fbe71997b&X-Amz-SignedHeaders=host',
+  description: '😹',
+  co_author_id: null,
+  thumbnail_text: 'Cffff',
+  textPosition: { top: 0, left: 0 }
+}
+📌 Requête exécutée: {
+  text: 'INSERT INTO videos (utilisateur_id, url, description, co_author_id,\n' +
+    '                          thumbnail_text, thumbnail_text_position, thumbnail_url, width, height)\n' +
+    '       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)\n' +
+    '       RETURNING *',
+  duration: '3ms',
+  rows: 1
+}
+✅ [API] Vidéo sauvegardée avec succès: {
+  id: '1a885262-d07a-40ce-9737-a8bfc5902ee2',
+  url: 'https://s3.eu-west-2.wasabisys.com/filactualiter/videos/ad484113-4d1e-44df-bec5-c4891b59f3d1/1758696187020.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=8M51AVFB6BZ3QB241IOP%2F20250924%2Feu-west-2%2Fs3%2Faws4_request&X-Amz-Date=20250924T064335Z&X-Amz-Expires=604800&X-Amz-Signature=145a6286b5cc29e2ca4d3e02c440dd6457a085a9c2f8dc2523d1f75fbe71997b&X-Amz-SignedHeaders=host',
+  description: '😹',
+  thumbnail_url: null
+}
+🎉 [API] Upload vidéo terminé avec succès
+192.168.1.119 - - [24/Sep/2025:06:43:35 +0000] "POST /api/videos HTTP/1.1" 201 896 "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+🚀 Début upload vers Wasabi...
+📁 Fichier reçu: 1758696215203.mp4 Taille: 5508842
+🔑 KeyName: videos/1758696215203.mp4
+🪣 BucketType: undefined
+🚀 Upload vers Wasabi (tentative 1): {
+  bucket: 'filactualiter',
+  keyName: 'videos/1758696215203.mp4',
+  contentType: 'video/quicktime',
+  size: 5508842
+}
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '4ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT u.*,\n' +
+    '              (SELECT COUNT(*) FROM followers WHERE following_id = u.id) as followers_count,\n' +
+    '              (SELECT COUNT(*) FROM followers WHERE follower_id = u.id) as following_count,\n' +
+    '              (SELECT COUNT(*) FROM photos WHERE utilisateur_id = u.id) as photos_count,\n' +
+    '              (SELECT COUNT(*) FROM videos WHERE utilisateur_id = u.id) as videos_count\n' +
+    '       FROM utilisateurs u\n' +
+    '       WHERE u.id = $1',
+  duration: '5ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:43:46 +0000] "GET /api/auth/me HTTP/1.1" 200 812 "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '2ms',
+  rows: 1
+}
+🎥 [API] Récupération des vidéos pour userId: ad484113-4d1e-44df-bec5-c4891b59f3d1, page: 1, limit: 20
+📌 Requête exécutée: {
+  text: 'SELECT EXISTS(SELECT 1 FROM blocages WHERE (bloqueur_id = $1 AND bloque_id = $2) OR (bloqueur_id = $2 AND bloque_id = $1))',
+  duration: '1ms',
+  rows: 1
+}
+📊 [API] Pagination: limit=20, offset=0
+📌 Requête exécutée: {
+  text: 'SELECT v.*, u.nom, u.prenom, u.username, u.photo as user_photo, u.badge_verified,\n' +
+    '              co_author.nom as co_author_nom, co_author.prenom as co_author_prenom,\n' +
+    '              co_author.username as co_author_username, co_author.photo as co_author_photo,\n' +
+    '              (SELECT COUNT(*) FROM commentaires WHERE video_id = v.id) as comment_count\n' +
+    '       FROM videos v\n' +
+    '       JOIN utilisateurs u ON v.utilisateur_id = u.id\n' +
+    '       LEFT JOIN utilisateurs co_author ON v.co_author_id = co_author.id\n' +
+    '       WHERE v.utilisateur_id = $1\n' +
+    '       ORDER BY v.date_creation DESC\n' +
+    '       LIMIT $2 OFFSET $3',
+  duration: '3ms',
+  rows: 3
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as total FROM videos WHERE utilisateur_id = $1',
+  duration: '1ms',
+  rows: 1
+}
+✅ [API] Vidéos trouvées: 3/3 pour userId: ad484113-4d1e-44df-bec5-c4891b59f3d1
+192.168.1.119 - - [24/Sep/2025:06:43:46 +0000] "GET /api/videos/user/ad484113-4d1e-44df-bec5-c4891b59f3d1 HTTP/1.1" 200 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '1ms',
+  rows: 1
+}
+📸 [API] Récupération des photos pour userId: ad484113-4d1e-44df-bec5-c4891b59f3d1, page: 1, limit: 20
+📌 Requête exécutée: {
+  text: 'SELECT EXISTS(SELECT 1 FROM blocages WHERE (bloqueur_id = $1 AND bloque_id = $2) OR (bloqueur_id = $2 AND bloque_id = $1))',
+  duration: '0ms',
+  rows: 1
+}
+📊 [API] Pagination: limit=20, offset=0
+📌 Requête exécutée: {
+  text: 'SELECT p.*, u.nom, u.prenom, u.username, u.photo as user_photo, u.badge_verified,\n' +
+    '              co_author.nom as co_author_nom, co_author.prenom as co_author_prenom,\n' +
+    '              co_author.username as co_author_username, co_author.photo as co_author_photo,\n' +
+    '              (SELECT COUNT(*) FROM commentaires WHERE photo_id = p.id) as comment_count,\n' +
+    '              CASE\n' +
+    '                WHEN $3::uuid IS NOT NULL THEN (\n' +
+    '                  SELECT COUNT(*) FROM photo_ratings WHERE photo_id = p.id AND user_id = $3\n' +
+    '                ) > 0\n' +
+    '                ELSE false\n' +
+    '              END as user_has_rated\n' +
+    '       FROM photos p\n' +
+    '       JOIN utilisateurs u ON p.utilisateur_id = u.id\n' +
+    '       LEFT JOIN utilisateurs co_author ON p.co_author_id = co_author.id\n' +
+    '       WHERE p.utilisateur_id = $1\n' +
+    '       ORDER BY p.date_creation DESC\n' +
+    '       LIMIT $2 OFFSET $4',
+  duration: '4ms',
+  rows: 14
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as total FROM photos WHERE utilisateur_id = $1',
+  duration: '1ms',
+  rows: 1
+}
+✅ [API] Photos trouvées: 14/14 pour userId: ad484113-4d1e-44df-bec5-c4891b59f3d1
+192.168.1.119 - - [24/Sep/2025:06:43:46 +0000] "GET /api/photos/user/ad484113-4d1e-44df-bec5-c4891b59f3d1 HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '1ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT u.id, u.nom, u.prenom, u.username, u.photo, u.badge_verified,\n' +
+    '              u.is_pro, u.categorie_pro, u.pays, f.date_creation,\n' +
+    '              (SELECT COUNT(*) FROM followers WHERE following_id = u.id) as followers_count,\n' +
+    '              (SELECT COUNT(*) > 0 FROM followers\n' +
+    '               WHERE follower_id = $1 AND following_id = u.id) as is_following\n' +
+    '       FROM followers f\n' +
+    '       JOIN utilisateurs u ON f.follower_id = u.id\n' +
+    '       WHERE f.following_id = $2\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )\n' +
+    '       ORDER BY f.date_creation DESC\n' +
+    '       LIMIT $3 OFFSET $4',
+  duration: '1ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as total\n' +
+    '       FROM followers f\n' +
+    '       JOIN utilisateurs u ON f.follower_id = u.id\n' +
+    '       WHERE f.following_id = $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $2\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $2\n' +
+    '       )',
+  duration: '2ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:43:46 +0000] "GET /api/follows/ad484113-4d1e-44df-bec5-c4891b59f3d1/followers HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '0ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT u.id, u.nom, u.prenom, u.username, u.photo, u.badge_verified,\n' +
+    '              u.is_pro, u.categorie_pro, u.pays, f.date_creation,\n' +
+    '              (SELECT COUNT(*) FROM followers WHERE following_id = u.id) as followers_count,\n' +
+    '              (SELECT COUNT(*) > 0 FROM followers\n' +
+    '               WHERE follower_id = $1 AND following_id = u.id) as is_following\n' +
+    '       FROM followers f\n' +
+    '       JOIN utilisateurs u ON f.following_id = u.id\n' +
+    '       WHERE f.follower_id = $2\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )\n' +
+    '       ORDER BY f.date_creation DESC\n' +
+    '       LIMIT $3 OFFSET $4',
+  duration: '2ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as total\n' +
+    '       FROM followers f\n' +
+    '       JOIN utilisateurs u ON f.following_id = u.id\n' +
+    '       WHERE f.follower_id = $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $2\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $2\n' +
+    '       )',
+  duration: '2ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:43:46 +0000] "GET /api/follows/ad484113-4d1e-44df-bec5-c4891b59f3d1/following HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '2ms',
+  rows: 0
+}
+⚠️ Connexion Wasabi perdue, tentative de reconnexion... { code: 'TimeoutError', message: undefined }
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '3ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as unread_count\n' +
+    '       FROM messages m\n' +
+    '       JOIN utilisateurs u ON m.sender_id = u.id\n' +
+    '       WHERE m.receiver_id = $1\n' +
+    '       AND m.is_read = false\n' +
+    '       AND m.deleted_for_user_id IS DISTINCT FROM $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )',
+  duration: '2ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:43:59 +0000] "GET /api/messages/unread-count HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '0ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '2ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as unread_count\n' +
+    '       FROM messages m\n' +
+    '       JOIN utilisateurs u ON m.sender_id = u.id\n' +
+    '       WHERE m.receiver_id = $1\n' +
+    '       AND m.is_read = false\n' +
+    '       AND m.deleted_for_user_id IS DISTINCT FROM $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )',
+  duration: '2ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:44:29 +0000] "GET /api/messages/unread-count HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+192.168.1.119 - - [24/Sep/2025:06:44:35 +0000] "POST /api/wasabi/upload-wasabi HTTP/1.1" - - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+🚀 Début upload vers Wasabi...
+📁 Fichier reçu: 1758696215203_thumbnail.jpg Taille: 299061
+🔑 KeyName: thumbnails/1758696215203_thumbnail.jpg
+🪣 BucketType: undefined
+🚀 Upload vers Wasabi (tentative 1): {
+  bucket: 'filactualiter',
+  keyName: 'thumbnails/1758696215203_thumbnail.jpg',
+  contentType: 'image/jpeg',
+  size: 299061
+}
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '1ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: 'SELECT id, nom, prenom, email, username, photo, badge_verified, is_pro, categorie_pro FROM utilisateurs WHERE id = $1',
+  duration: '2ms',
+  rows: 1
+}
+📌 Requête exécutée: {
+  text: 'SELECT COUNT(*) as unread_count\n' +
+    '       FROM messages m\n' +
+    '       JOIN utilisateurs u ON m.sender_id = u.id\n' +
+    '       WHERE m.receiver_id = $1\n' +
+    '       AND m.is_read = false\n' +
+    '       AND m.deleted_for_user_id IS DISTINCT FROM $1\n' +
+    '       AND u.id NOT IN (\n' +
+    '         SELECT bloque_id FROM blocages WHERE bloqueur_id = $1\n' +
+    '         UNION\n' +
+    '         SELECT bloqueur_id FROM blocages WHERE bloque_id = $1\n' +
+    '       )',
+  duration: '2ms',
+  rows: 1
+}
+192.168.1.119 - - [24/Sep/2025:06:44:59 +0000] "GET /api/messages/unread-count HTTP/1.1" 304 - "-" "Expo/1017742 CFNetwork/1568.100.1 Darwin/24.0.0"
+SIGTERM reçu, arrêt gracieux...
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '0ms',
+  rows: 0
+}
+Serveur fermé

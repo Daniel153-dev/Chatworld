@@ -1,0 +1,165 @@
+nohup: les entrées sont ignorées
+🚀 Serveur Chatworld démarré sur le port 3001
+📊 Environnement: development
+🔗 API disponible sur toutes les interfaces: http://0.0.0.0:3001
+📱 Accessible depuis:
+   - http://localhost:3001
+   - http://127.0.0.1:3001
+   - http://192.168.1.101:3001
+   - http://172.20.10.3:3001 (IP réseau actuelle)
+🔗 API endpoints:
+   - Auth: http://localhost:3001/api/auth
+   - Users: http://localhost:3001/api/users
+   - Photos: http://localhost:3001/api/photos
+🌐 CORS: Toutes origines acceptées (mode développement)
+(node:376448) NOTE: The AWS SDK for JavaScript (v2) is in maintenance mode.
+ SDK releases are limited to address critical bug fixes and security issues only.
+
+Please migrate your code to use AWS SDK for JavaScript (v3).
+For more information, check the blog post at https://a.co/cUPnyil
+(Use `node --trace-warnings ...` to show where the warning was created)
+✅ Connecté à PostgreSQL
+🧪 Test de connexion Wasabi...
+🔑 Configuration: {
+  bucket: 'filactualiter',
+  endpoint: 'https://s3.eu-west-2.wasabisys.com',
+  region: 'eu-west-2',
+  hasAccessKey: true,
+  hasSecretKey: true
+}
+🔄 Test de connexion avec timeout adapté à la connectivité...
+Erreur: {
+  message: 'Non trouvé - /api/auth/verify-token',
+  stack: 'Error: Non trouvé - /api/auth/verify-token\n' +
+    '    at notFound (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/middleware/errorHandler.js:2:17)\n' +
+    '    at Layer.handle [as handle_request] (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/node_modules/express/lib/router/layer.js:95:5)\n' +
+    '    at trim_prefix (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/node_modules/express/lib/router/index.js:328:13)\n' +
+    '    at /home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/node_modules/express/lib/router/index.js:286:9\n' +
+    '    at Function.process_params (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/node_modules/express/lib/router/index.js:346:12)\n' +
+    '    at next (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/node_modules/express/lib/router/index.js:280:10)\n' +
+    '    at /home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/node_modules/express/lib/router/index.js:646:15\n' +
+    '    at next (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/node_modules/express/lib/router/index.js:265:14)\n' +
+    '    at Function.handle (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/node_modules/express/lib/router/index.js:175:3)\n' +
+    '    at router (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/node_modules/express/lib/router/index.js:47:12)',
+  code: undefined,
+  statusCode: 404
+}
+127.0.0.1 - - [25/Sep/2025:12:20:34 +0000] "GET /api/auth/verify-token HTTP/1.1" 404 2526 "-" "curl/7.81.0"
+❌ Détails erreur Wasabi: {
+  name: 'TimeoutError',
+  message: 'Erreur inconnue',
+  code: 'TimeoutError',
+  statusCode: 'NO_STATUS',
+  region: 'eu-west-2',
+  requestId: undefined,
+  stack: 'AggregateError [ETIMEDOUT]: '
+}
+🔄 Le service tentera de se reconnecter automatiquement...
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '23ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '1ms',
+  rows: 0
+}
+Erreur: {
+  message: 'Non trouvé - /api/test/followers/058ae2ef-6c5b-4f1e-a7f8-12345678901f',
+  stack: 'Error: Non trouvé - /api/test/followers/058ae2ef-6c5b-4f1e-a7f8-12345678901f\n' +
+    '    at notFound (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/middleware/errorHandler.js:2:17)\n' +
+    '    at Layer.handle [as handle_request] (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/node_modules/express/lib/router/layer.js:95:5)\n' +
+    '    at trim_prefix (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/node_modules/express/lib/router/index.js:328:13)\n' +
+    '    at /home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/node_modules/express/lib/router/index.js:286:9\n' +
+    '    at Function.process_params (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/node_modules/express/lib/router/index.js:346:12)\n' +
+    '    at next (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/node_modules/express/lib/router/index.js:280:10)\n' +
+    '    at /home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/node_modules/express/lib/router/index.js:646:15\n' +
+    '    at next (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/node_modules/express/lib/router/index.js:265:14)\n' +
+    '    at Function.handle (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/node_modules/express/lib/router/index.js:175:3)\n' +
+    '    at router (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/node_modules/express/lib/router/index.js:47:12)',
+  code: undefined,
+  statusCode: 404
+}
+127.0.0.1 - - [25/Sep/2025:12:21:38 +0000] "GET /api/test/followers/058ae2ef-6c5b-4f1e-a7f8-12345678901f HTTP/1.1" 404 - "-" "axios/1.12.2"
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '1ms',
+  rows: 0
+}
+Erreur: {
+  message: 'Non trouvé - /api/auth/check-session',
+  stack: 'Error: Non trouvé - /api/auth/check-session\n' +
+    '    at notFound (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/middleware/errorHandler.js:2:17)\n' +
+    '    at Layer.handle [as handle_request] (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/node_modules/express/lib/router/layer.js:95:5)\n' +
+    '    at trim_prefix (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/node_modules/express/lib/router/index.js:328:13)\n' +
+    '    at /home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/node_modules/express/lib/router/index.js:286:9\n' +
+    '    at Function.process_params (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/node_modules/express/lib/router/index.js:346:12)\n' +
+    '    at next (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/node_modules/express/lib/router/index.js:280:10)\n' +
+    '    at /home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/node_modules/express/lib/router/index.js:646:15\n' +
+    '    at next (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/node_modules/express/lib/router/index.js:265:14)\n' +
+    '    at Function.handle (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/node_modules/express/lib/router/index.js:175:3)\n' +
+    '    at router (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/node_modules/express/lib/router/index.js:47:12)',
+  code: undefined,
+  statusCode: 404
+}
+127.0.0.1 - - [25/Sep/2025:12:22:01 +0000] "POST /api/auth/check-session HTTP/1.1" 404 2528 "-" "curl/7.81.0"
+Erreur: {
+  message: 'Non trouvé - /api/auth/check-session',
+  stack: 'Error: Non trouvé - /api/auth/check-session\n' +
+    '    at notFound (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/middleware/errorHandler.js:2:17)\n' +
+    '    at Layer.handle [as handle_request] (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/node_modules/express/lib/router/layer.js:95:5)\n' +
+    '    at trim_prefix (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/node_modules/express/lib/router/index.js:328:13)\n' +
+    '    at /home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/node_modules/express/lib/router/index.js:286:9\n' +
+    '    at Function.process_params (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/node_modules/express/lib/router/index.js:346:12)\n' +
+    '    at next (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/node_modules/express/lib/router/index.js:280:10)\n' +
+    '    at /home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/node_modules/express/lib/router/index.js:646:15\n' +
+    '    at next (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/node_modules/express/lib/router/index.js:265:14)\n' +
+    '    at Function.handle (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/node_modules/express/lib/router/index.js:175:3)\n' +
+    '    at router (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/node_modules/express/lib/router/index.js:47:12)',
+  code: undefined,
+  statusCode: 404
+}
+127.0.0.1 - - [25/Sep/2025:12:22:12 +0000] "POST /api/auth/check-session HTTP/1.1" 404 2528 "-" "curl/7.81.0"
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '1ms',
+  rows: 0
+}
+Erreur: {
+  message: 'Non autorisé, pas de token',
+  stack: 'Error: Non autorisé, pas de token\n' +
+    '    at /home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/middleware/auth.js:37:11\n' +
+    '    at asyncUtilWrap (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/node_modules/express-async-handler/index.js:3:20)\n' +
+    '    at Layer.handle [as handle_request] (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/node_modules/express/lib/router/layer.js:95:5)\n' +
+    '    at next (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/node_modules/express/lib/router/route.js:149:13)\n' +
+    '    at Route.dispatch (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/node_modules/express/lib/router/route.js:119:3)\n' +
+    '    at Layer.handle [as handle_request] (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/node_modules/express/lib/router/layer.js:95:5)\n' +
+    '    at /home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/node_modules/express/lib/router/index.js:284:15\n' +
+    '    at Function.process_params (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/node_modules/express/lib/router/index.js:346:12)\n' +
+    '    at next (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/node_modules/express/lib/router/index.js:280:10)\n' +
+    '    at Function.handle (/home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/node_modules/express/lib/router/index.js:175:3)',
+  code: undefined,
+  statusCode: 401
+}
+127.0.0.1 - - [25/Sep/2025:12:22:26 +0000] "GET /api/videos/following HTTP/1.1" 401 2535 "-" "curl/7.81.0"
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '2ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '1ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '2ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '0ms',
+  rows: 0
+}

@@ -1,0 +1,11 @@
+{
+  "name": "claude-cli",
+  "version": "1.0.0",
+  "type": "module",
+  "bin": {
+    "claude": "./claude.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.27.0"
+  }
+}

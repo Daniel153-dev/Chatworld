@@ -1,0 +1,61 @@
+🚀 Serveur Chatworld démarré sur le port 3001
+📊 Environnement: development
+🔗 API disponible sur toutes les interfaces: http://0.0.0.0:3001
+📱 Accessible depuis:
+   - http://localhost:3001
+   - http://127.0.0.1:3001
+   - http://172.20.10.3:3001
+   - http://172.20.10.3:3001 (IP réseau actuelle)
+🔗 API endpoints:
+   - Auth: http://localhost:3001/api/auth
+   - Users: http://localhost:3001/api/users
+   - Photos: http://localhost:3001/api/photos
+   - Abonnements: http://localhost:3001/api/abonnement
+🌐 CORS: Toutes origines acceptées (mode développement)
+🧹 Activation du nettoyage automatique des produits (30 jours)
+⏰ [SCHEDULER] Programmation du nettoyage automatique quotidien...
+⏰ [SCHEDULER] Prochain nettoyage programmé pour: 30/09/2025 02:00:00
+(node:533390) NOTE: The AWS SDK for JavaScript (v2) is in maintenance mode.
+ SDK releases are limited to address critical bug fixes and security issues only.
+
+Please migrate your code to use AWS SDK for JavaScript (v3).
+For more information, check the blog post at https://a.co/cUPnyil
+(Use `node --trace-warnings ...` to show where the warning was created)
+✅ Connecté à PostgreSQL
+🧪 Test de connexion Wasabi...
+🔑 Configuration: {
+  bucket: 'filactualiter',
+  endpoint: 'https://s3.eu-west-2.wasabisys.com',
+  region: 'eu-west-2',
+  hasAccessKey: true,
+  hasSecretKey: true
+}
+🔄 Test de connexion avec timeout adapté à la connectivité...
+✅ Connexion Wasabi réussie!
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '14ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '1ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '1ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '0ms',
+  rows: 0
+}
+📌 Requête exécutée: {
+  text: "DELETE FROM typing_status WHERE updated_at < NOW() - INTERVAL '10 seconds'",
+  duration: '0ms',
+  rows: 0
+}
+SIGTERM reçu, arrêt gracieux...
+Serveur fermé
