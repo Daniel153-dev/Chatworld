@@ -1,0 +1,8 @@
+/node_modules
+*.log
+/server.log
+/server_output.log
+/uploads
+*.mp4
+*.jpg
+*.png

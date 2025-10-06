@@ -1,0 +1,5 @@
+se connecter au serveur de chatworld : psql "sslmode=require host=chatworld-do-user-27051606-0.k.db.ondigitalocean.com port=25060 user=doadmin dbname=defaultdb"
+mot e passe demander :AVNS_cu3LdokVP2Do3_p3fUR
+Afficher la liste des tables : \dt
+Afficher le contenu d'une table (Optionnel) : SELECT COUNT(*) FROM utilisateurs;
+Quitter la console :/q

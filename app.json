@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "extra": {
+      "eas": {
+        "projectId": "7164f6b3-07b4-4f8b-b8e9-5a68c029485f"
+      }
+    },
+    "android": {
+      "package": "com.nithadiene.chatworld1"
+    }
+  }
+}

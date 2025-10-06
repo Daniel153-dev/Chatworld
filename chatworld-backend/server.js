@@ -47,13 +47,36 @@ const io = new Server(server, {
     origin: (origin, callback) => {
       // En développement, accepter toutes les origines
       if (process.env.NODE_ENV === 'development') {
+        console.log(`🌐 Socket.IO CORS Request from: ${origin || 'null'}`);
         return callback(null, true);
       }
-      // En production, utiliser la liste des origines autorisées
+
+      // En production, vérification plus fine
+      if (!origin) {
+        return callback(null, true); // Requêtes sans origin (mobile apps)
+      }
+
+      // Vérifier les IP privées (192.168.x.x, 172.x.x.x, 10.x.x.x)
+      const isPrivateIP = /^https?:\/\/(192\.168\.|172\.(1[6-9]|2[0-9]|3[01])\.|10\.)\d+\.\d+:\d+/.test(origin);
+      if (isPrivateIP) {
+        console.log(`🌐 Socket.IO: IP privée autorisée: ${origin}`);
+        return callback(null, true);
+      }
+
+      // Vérifier localhost et 127.0.0.1
+      const isLocal = /^https?:\/\/(localhost|127\.0\.0\.1):\d+/.test(origin);
+      if (isLocal) {
+        console.log(`🌐 Socket.IO: Localhost autorisé: ${origin}`);
+        return callback(null, true);
+      }
+
+      // Vérifier la liste des origines autorisées
       const allowedOrigins = process.env.ALLOWED_ORIGINS?.split(',') || ["http://localhost:3000"];
-      if (!origin || allowedOrigins.includes(origin)) {
+      if (allowedOrigins.includes(origin)) {
+        console.log(`🌐 Socket.IO: Origin autorisée: ${origin}`);
         callback(null, true);
       } else {
+        console.log(`❌ Socket.IO: Origin refusée: ${origin}`);
         callback(new Error('Non autorisé par CORS'));
       }
     },
@@ -78,13 +101,36 @@ app.use(cors({
   origin: (origin, callback) => {
     // En développement, accepter toutes les origines
     if (process.env.NODE_ENV === 'development') {
+      console.log(`🌐 CORS Request from: ${origin || 'null'}`);
       return callback(null, true);
     }
-    // En production, utiliser la liste des origines autorisées
+
+    // En production, vérification plus fine
+    if (!origin) {
+      return callback(null, true); // Requêtes sans origin (mobile apps)
+    }
+
+    // Vérifier les IP privées (192.168.x.x, 172.x.x.x, 10.x.x.x)
+    const isPrivateIP = /^https?:\/\/(192\.168\.|172\.(1[6-9]|2[0-9]|3[01])\.|10\.)\d+\.\d+:\d+/.test(origin);
+    if (isPrivateIP) {
+      console.log(`🌐 CORS: IP privée autorisée: ${origin}`);
+      return callback(null, true);
+    }
+
+    // Vérifier localhost et 127.0.0.1
+    const isLocal = /^https?:\/\/(localhost|127\.0\.0\.1):\d+/.test(origin);
+    if (isLocal) {
+      console.log(`🌐 CORS: Localhost autorisé: ${origin}`);
+      return callback(null, true);
+    }
+
+    // Vérifier la liste des origines autorisées
     const allowedOrigins = process.env.ALLOWED_ORIGINS?.split(',') || ["http://localhost:3000"];
-    if (!origin || allowedOrigins.includes(origin)) {
+    if (allowedOrigins.includes(origin)) {
+      console.log(`🌐 CORS: Origin autorisée: ${origin}`);
       callback(null, true);
     } else {
+      console.log(`❌ CORS: Origin refusée: ${origin}`);
       callback(new Error('Non autorisé par CORS'));
     }
   },
@@ -141,7 +187,7 @@ app.use('/api/push-notifications', pushNotificationRoutes); // <-- Ajout de la r
 app.use(notFound);
 app.use(errorHandler);
 
-const PORT = process.env.PORT || 3001;
+const PORT = process.env.PORT || 8080;
 server.listen(PORT, '0.0.0.0', () => {
   const { networkInterfaces } = require('os');
   const nets = networkInterfaces();
