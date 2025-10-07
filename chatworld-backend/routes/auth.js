@@ -33,6 +33,10 @@ router.post('/register', [
 ], asyncHandler(async (req, res) => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
+    console.log('❌ Erreur validation inscription:', {
+      body: req.body,
+      errors: errors.array()
+    });
     return res.status(400).json({
       success: false,
       message: 'Données invalides',
@@ -115,9 +119,17 @@ router.post('/register', [
     );
 
     const user = result.rows[0];
+    console.log('👤 Utilisateur créé:', { id: user.id, email: user.email, username: user.username });
 
-    // ✅ Marquer le nouvel utilisateur comme en ligne dans la table presence
-    await PresenceService.setUserOnline(user.id);
+    // ✅ Marquer le nouvel utilisateur comme en ligne dans la table presence (en arrière-plan pour éviter timeout)
+    if (user.id) {
+      // Ne pas attendre la fin de cette opération pour éviter le timeout
+      PresenceService.setUserOnline(user.id).catch(err =>
+        console.error('⚠️  Erreur PresenceService (non bloquant):', err.message)
+      );
+    } else {
+      console.error('❌ user.id est undefined!', user);
+    }
 
     // Generate token
     const token = generateToken(user.id);
@@ -187,14 +199,16 @@ router.post('/login', [
       });
     }
 
-    // Update last seen
-    await db.query(
+    // Update last seen (en arrière-plan pour éviter timeout)
+    db.query(
       'UPDATE utilisateurs SET last_seen = NOW(), is_online = true WHERE id = $1',
       [user.id]
-    );
+    ).catch(err => console.error('⚠️  Erreur update last_seen:', err.message));
 
-    // ✅ Marquer l'utilisateur comme en ligne dans la table presence
-    await PresenceService.setUserOnline(user.id);
+    // ✅ Marquer l'utilisateur comme en ligne dans la table presence (en arrière-plan)
+    PresenceService.setUserOnline(user.id).catch(err =>
+      console.error('⚠️  Erreur PresenceService (non bloquant):', err.message)
+    );
 
     // Generate token
     const token = generateToken(user.id);

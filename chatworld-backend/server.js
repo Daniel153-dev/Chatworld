@@ -148,6 +148,22 @@ require('./socket/socketHandlers')(io);
 // Make io available in routes
 app.set('io', io);
 
+// Root route
+app.get('/', (req, res) => {
+  res.json({
+    success: true,
+    message: "ChatWorld API Server",
+    version: "2.0.0",
+    environment: process.env.CURRENT_ENV || process.env.NODE_ENV,
+    database: process.env.CURRENT_ENV === 'production' ? 'defaultdb (production)' : 'chatworld_dev (development)',
+    timestamp: new Date().toISOString(),
+    endpoints: {
+      health: '/health',
+      api: '/api/*'
+    }
+  });
+});
+
 // Health check route
 app.get('/health', (req, res) => {
   res.json({

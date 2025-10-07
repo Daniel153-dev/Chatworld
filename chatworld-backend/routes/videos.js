@@ -362,8 +362,8 @@ router.get('/user/:userId', optionalAuth, asyncHandler(async (req, res) => {
   }
 
   try {
-    // Check if users are blocked
-    if (req.user) {
+    // Check if users are blocked (but not if viewing own profile)
+    if (req.user && req.user.id !== userId) {
       const isBlocked = await checkUserBlocked(db, req.user.id, userId);
       if (isBlocked) {
         console.log(`🚫 [API] Utilisateur bloqué: ${req.user.id} -> ${userId}`);

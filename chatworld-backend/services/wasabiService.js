@@ -44,10 +44,10 @@ const testWasabiConnection = async () => {
       s3ForcePathStyle: true,
       signatureVersion: 'v4',
       httpOptions: {
-        timeout: 60000, // 1 minute pour le test
-        connectTimeout: 30000, // 30 secondes de connexion
+        timeout: 120000, // 2 minutes pour le test
+        connectTimeout: 60000, // 1 minute de connexion
       },
-      maxRetries: 3
+      maxRetries: 5
     });
 
     console.log('🔄 Test de connexion avec timeout adapté à la connectivité...');

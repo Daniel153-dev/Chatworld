@@ -1,83 +1,110 @@
 const { Pool } = require('pg');
+const PsqlWrapper = require('../psql-wrapper');
 require('dotenv').config();
 
-<<<<<<< HEAD
-// Création du pool de connexions pour DigitalOcean
-const pool = new Pool({
-  host: process.env.DB_HOST || 'chatworld-do-user-27051606-0.k.db.ondigitalocean.com',
-  port: process.env.DB_PORT || 25060,
-  database: process.env.DB_NAME || 'defaultdb',
-  user: process.env.DB_USER || 'doadmin',
-  password: process.env.DB_PASSWORD || 'AVNS_cu3LdokVP2Do3_p3fUR',
-  ssl: process.env.DB_SSL ? {
-    rejectUnauthorized: false,
-    require: true
-  } : false,
-  max: 20,
-  idleTimeoutMillis: 30000,
-  connectionTimeoutMillis: 60000,
-  query_timeout: 60000,
-  statement_timeout: 60000,
-  keepAlive: true,
-  keepAliveInitialDelayMillis: 0,
-=======
-// Détection de l'environnement
-const isProduction = process.env.DB_HOST && process.env.DB_HOST.includes('ondigitalocean.com');
-const isLocal = !isProduction;
+// Détection de l'environnement basé sur CURRENT_ENV
+const currentEnv = process.env.CURRENT_ENV || process.env.NODE_ENV || 'production';
 
-console.log(`🔧 Configuration DB: ${isProduction ? 'PRODUCTION (DigitalOcean)' : 'LOCAL (postgres)'}`);
+// Sélection des variables d'environnement selon l'environnement actuel
+function getDbConfig() {
+  let config = {};
 
-// Configuration adaptée selon l'environnement
-const dbConfig = {
-  host: process.env.DB_HOST || 'localhost',
-  port: parseInt(process.env.DB_PORT) || 5432,
-  database: process.env.DB_NAME || 'postgres',
-  user: process.env.DB_USER || 'postgres',
-  password: process.env.DB_PASSWORD,
-  ssl: isProduction ? {
-    rejectUnauthorized: false
-  } : false,
-  max: isProduction ? 10 : 20,
+  switch(currentEnv) {
+    case 'local':
+    case 'development': // Support aussi 'development'
+      config = {
+        host: process.env.DB_HOST || process.env.LOCAL_DB_HOST,
+        port: parseInt(process.env.DB_PORT || process.env.LOCAL_DB_PORT),
+        database: process.env.DB_NAME || process.env.LOCAL_DB_NAME,
+        user: process.env.DB_USER || process.env.LOCAL_DB_USER,
+        password: process.env.DB_PASSWORD || process.env.LOCAL_DB_PASSWORD,
+        ssl: (process.env.DB_SSL || process.env.LOCAL_DB_SSL) === 'require' ? { rejectUnauthorized: false } : false,
+        env_name: 'LOCAL',
+        env_emoji: '🏠',
+        db_description: 'chatworld (PostgreSQL local)'
+      };
+      break;
+
+    case 'production':
+    case 'prod':
+      config = {
+        host: process.env.DB_HOST,
+        port: parseInt(process.env.DB_PORT),
+        database: process.env.DB_NAME,
+        user: process.env.DB_USER,
+        password: process.env.DB_PASSWORD,
+        ssl: process.env.DB_SSL === 'require' ? { rejectUnauthorized: false } : false,
+        env_name: 'PRODUCTION',
+        env_emoji: '🚀',
+        db_description: 'AWS RDS PostgreSQL (eu-north-1)'
+      };
+      break;
+
+    default:
+      throw new Error(`Environnement non supporté: ${currentEnv}. Utilisez 'local', 'development' ou 'production'`);
+  }
+
+  return config;
+}
+
+const dbConfig = getDbConfig();
+
+// Configuration étendue pour DigitalOcean
+const finalDbConfig = {
+  ...dbConfig,
+  max: 10,
   idleTimeoutMillis: 30000,
-  connectionTimeoutMillis: isProduction ? 30000 : 10000,
-  query_timeout: isProduction ? 30000 : 10000,
-  statement_timeout: isProduction ? 30000 : 10000,
+  connectionTimeoutMillis: 10000,
+  query_timeout: 30000,
+  statement_timeout: 30000,
   keepAlive: true,
-  keepAliveInitialDelayMillis: isProduction ? 1000 : 0,
+  keepAliveInitialDelayMillis: 1000,
 };
 
+console.log(`${dbConfig.env_emoji} ENVIRONNEMENT: ${dbConfig.env_name}`);
+console.log(`📊 Base de données: ${dbConfig.db_description}`);
+
 // Log de la configuration (sans le mot de passe)
-console.log('📋 Paramètres DB:', {
-  host: dbConfig.host,
-  port: dbConfig.port,
-  database: dbConfig.database,
-  user: dbConfig.user,
-  ssl: !!dbConfig.ssl,
-  environment: isProduction ? 'production' : 'local'
->>>>>>> 2df0563 (Mise à jour: Finalisation de la migration DB et ajustements)
-});
+if (finalDbConfig.connectionString) {
+  console.log('📋 Paramètres DB:', {
+    connectionString: finalDbConfig.connectionString.replace(/:[^:@]+@/, ':***@'),
+    environment: currentEnv
+  });
+} else {
+  console.log('📋 Paramètres DB:', {
+    host: finalDbConfig.host,
+    port: finalDbConfig.port,
+    database: finalDbConfig.database,
+    user: finalDbConfig.user,
+    ssl: !!finalDbConfig.ssl,
+    environment: currentEnv
+  });
+}
 
-// Création du pool de connexions
-const pool = new Pool(dbConfig);
+// Création du pool de connexions avec pg Pool (AWS RDS supporte bien pg)
+const pool = new Pool(finalDbConfig);
 
-// Vérifie la connexion
+// Test de connexion
 pool.connect()
-  .then(() => console.log('✅ Connecté à PostgreSQL DigitalOcean'))
-  .catch(err => console.error('❌ Erreur de connexion PostgreSQL DigitalOcean:', err));
+  .then(() => console.log(`✅ Connecté à ${dbConfig.db_description}`))
+  .catch(err => console.error(`❌ Erreur de connexion ${dbConfig.db_description}:`, err));
 
 // Gestion des erreurs globales
-pool.on('error', (err) => {
-  console.error('❌ Erreur inattendue sur le pool PostgreSQL:', err);
-  process.exit(-1);
-});
+if (pool.on) {
+  pool.on('error', (err) => {
+    console.error('❌ Erreur inattendue sur le pool PostgreSQL:', err);
+    // Ne pas appeler process.exit ici si l'application doit continuer à tourner sans DB
+    // process.exit(-1);
+  });
+}
 
-// Fonction générique pour exécuter une requête
+// Fonction de requête simplifiée (pg Pool pour tous)
 const query = async (text, params) => {
   const start = Date.now();
   try {
     const res = await pool.query(text, params);
     const duration = Date.now() - start;
-    console.log('📌 Requête exécutée:', { text, duration: `${duration}ms`, rows: res.rowCount });
+    console.log('📌 Requête exécutée:', { text: text.substring(0, 100), duration: `${duration}ms`, rows: res.rows?.length || res.rowCount });
     return res;
   } catch (error) {
     console.error('❌ Erreur lors de la requête SQL:', error);
@@ -85,12 +112,10 @@ const query = async (text, params) => {
   }
 };
 
-// Récupération d’un client pour usage manuel
 const getClient = async () => {
   return await pool.connect();
 };
 
-// Gestion d’une transaction
 const transaction = async (callback) => {
   const client = await pool.connect();
   try {
