@@ -1,11 +1,35 @@
---
+﻿--
 -- PostgreSQL database dump
 --
 
-\restrict sptmCRwY5a3aN7iiNK3wWzP9yjA7PT5n3qRHjnGemxwPcamEXEXwxBynPC3ceqf
+\restrict 3SEOrrUPIboMNXlcmFMku2bnFEZn82AYlO4pxOv0lMZCDsWavkD2uaViIaZRVnw
 
 -- Dumped from database version 16.10
 -- Dumped by pg_dump version 16.10
+
+SET statement_timeout = 0;
+SET lock_timeout = 0;
+SET idle_in_transaction_session_timeout = 0;
+SET client_encoding = 'UTF8';
+SET standard_conforming_strings = on;
+SELECT pg_catalog.set_config('search_path', '', false);
+SET check_function_bodies = false;
+SET xmloption = content;
+SET client_min_messages = warning;
+SET row_security = off;
+
+--
+-- Name: chatworld; Type: DATABASE; Schema: -; Owner: postgres
+--
+
+CREATE DATABASE chatworld WITH TEMPLATE = template0 ENCODING = 'UTF8' LOCALE_PROVIDER = libc LOCALE = 'French_France.1252';
+
+
+ALTER DATABASE chatworld OWNER TO postgres;
+
+\unrestrict 3SEOrrUPIboMNXlcmFMku2bnFEZn82AYlO4pxOv0lMZCDsWavkD2uaViIaZRVnw
+\connect chatworld
+\restrict 3SEOrrUPIboMNXlcmFMku2bnFEZn82AYlO4pxOv0lMZCDsWavkD2uaViIaZRVnw
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -55,7 +79,7 @@ ALTER FUNCTION public.calculate_commission(p_original_amount numeric, p_commissi
 -- Name: FUNCTION calculate_commission(p_original_amount numeric, p_commission_rate numeric); Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON FUNCTION public.calculate_commission(p_original_amount numeric, p_commission_rate numeric) IS 'Calcule la répartition: montant destinataire et commission plateforme';
+COMMENT ON FUNCTION public.calculate_commission(p_original_amount numeric, p_commission_rate numeric) IS 'Calcule la r├®partition: montant destinataire et commission plateforme';
 
 
 --
@@ -83,12 +107,19 @@ ALTER FUNCTION public.create_user_wallet_on_signup() OWNER TO postgres;
 CREATE FUNCTION public.deactivate_expired_sponsorships() RETURNS void
     LANGUAGE plpgsql
     AS $$
+
 BEGIN
+
   UPDATE sponsored_videos
+
   SET is_active = FALSE
+
   WHERE is_active = TRUE
+
   AND sponsor_end_date < CURRENT_TIMESTAMP;
+
 END;
+
 $$;
 
 
@@ -101,13 +132,21 @@ ALTER FUNCTION public.deactivate_expired_sponsorships() OWNER TO postgres;
 CREATE FUNCTION public.deactivate_expired_video_sponsorships() RETURNS void
     LANGUAGE plpgsql
     AS $$
+
 BEGIN
+
   UPDATE videos
+
   SET is_sponsored = FALSE,
+
       sponsored_until = NULL
+
   WHERE is_sponsored = TRUE
+
   AND sponsored_until < CURRENT_TIMESTAMP;
+
 END;
+
 $$;
 
 
@@ -187,14 +226,23 @@ ALTER FUNCTION public.get_user_story_visibility_settings(p_user_id uuid) OWNER T
 CREATE FUNCTION public.increment_video_view_count() RETURNS trigger
     LANGUAGE plpgsql
     AS $$
+
 BEGIN
+
     -- Incrementer le view_count dans la table videos
+
     UPDATE public.videos
+
     SET view_count = view_count + 1
+
     WHERE id = NEW.video_id;
 
+
+
     RETURN NEW;
+
 END;
+
 $$;
 
 
@@ -207,10 +255,15 @@ ALTER FUNCTION public.increment_video_view_count() OWNER TO postgres;
 CREATE FUNCTION public.update_business_space_updated_at() RETURNS trigger
     LANGUAGE plpgsql
     AS $$
+
 BEGIN
+
   NEW.updated_at = CURRENT_TIMESTAMP;
+
   RETURN NEW;
+
 END;
+
 $$;
 
 
@@ -223,10 +276,15 @@ ALTER FUNCTION public.update_business_space_updated_at() OWNER TO postgres;
 CREATE FUNCTION public.update_education_space_updated_at() RETURNS trigger
     LANGUAGE plpgsql
     AS $$
+
 BEGIN
+
   NEW.updated_at = CURRENT_TIMESTAMP;
+
   RETURN NEW;
+
 END;
+
 $$;
 
 
@@ -239,10 +297,15 @@ ALTER FUNCTION public.update_education_space_updated_at() OWNER TO postgres;
 CREATE FUNCTION public.update_education_timestamp() RETURNS trigger
     LANGUAGE plpgsql
     AS $$
+
 BEGIN
+
     NEW.updated_at = CURRENT_TIMESTAMP;
+
     RETURN NEW;
+
 END;
+
 $$;
 
 
@@ -255,10 +318,15 @@ ALTER FUNCTION public.update_education_timestamp() OWNER TO postgres;
 CREATE FUNCTION public.update_product_promotion_updated_at() RETURNS trigger
     LANGUAGE plpgsql
     AS $$
+
 BEGIN
+
   NEW.updated_at = CURRENT_TIMESTAMP;
+
   RETURN NEW;
+
 END;
+
 $$;
 
 
@@ -293,10 +361,15 @@ ALTER FUNCTION public.update_product_purchases_timestamp() OWNER TO postgres;
 CREATE FUNCTION public.update_sponsored_videos_updated_at() RETURNS trigger
     LANGUAGE plpgsql
     AS $$
+
 BEGIN
+
   NEW.updated_at = CURRENT_TIMESTAMP;
+
   RETURN NEW;
+
 END;
+
 $$;
 
 
@@ -426,28 +499,28 @@ ALTER TABLE public.business_space_access OWNER TO postgres;
 -- Name: TABLE business_space_access; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON TABLE public.business_space_access IS 'Gère l''accès à l''espace entreprise avec période d''essai gratuite de 2 semaines et paiement de 37 dollars';
+COMMENT ON TABLE public.business_space_access IS 'G├¿re l''acc├¿s ├á l''espace entreprise avec p├®riode d''essai gratuite de 2 semaines et paiement de 37 dollars';
 
 
 --
 -- Name: COLUMN business_space_access.trial_start_date; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.business_space_access.trial_start_date IS 'Date de début de la période d''essai gratuite';
+COMMENT ON COLUMN public.business_space_access.trial_start_date IS 'Date de d├®but de la p├®riode d''essai gratuite';
 
 
 --
 -- Name: COLUMN business_space_access.trial_end_date; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.business_space_access.trial_end_date IS 'Date de fin de la période d''essai (automatiquement 14 jours après trial_start_date)';
+COMMENT ON COLUMN public.business_space_access.trial_end_date IS 'Date de fin de la p├®riode d''essai (automatiquement 14 jours apr├¿s trial_start_date)';
 
 
 --
 -- Name: COLUMN business_space_access.has_paid; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.business_space_access.has_paid IS 'Indique si l''utilisateur a payé pour l''accès à l''espace entreprise';
+COMMENT ON COLUMN public.business_space_access.has_paid IS 'Indique si l''utilisateur a pay├® pour l''acc├¿s ├á l''espace entreprise';
 
 
 --
@@ -461,7 +534,7 @@ COMMENT ON COLUMN public.business_space_access.payment_date IS 'Date du paiement
 -- Name: COLUMN business_space_access.subscription_end_date; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.business_space_access.subscription_end_date IS 'Date de fin de l''abonnement après paiement';
+COMMENT ON COLUMN public.business_space_access.subscription_end_date IS 'Date de fin de l''abonnement apr├¿s paiement';
 
 
 --
@@ -567,7 +640,7 @@ ALTER TABLE public.demandes_verification_professeur OWNER TO postgres;
 -- Name: TABLE demandes_verification_professeur; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON TABLE public.demandes_verification_professeur IS 'Demandes de vérification pour devenir professeur';
+COMMENT ON TABLE public.demandes_verification_professeur IS 'Demandes de v├®rification pour devenir professeur';
 
 
 --
@@ -599,7 +672,7 @@ ALTER TABLE public.documents_educatifs OWNER TO postgres;
 -- Name: TABLE documents_educatifs; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON TABLE public.documents_educatifs IS 'Documents PDF, photos et vidéos éducatifs';
+COMMENT ON TABLE public.documents_educatifs IS 'Documents PDF, photos et vid├®os ├®ducatifs';
 
 
 --
@@ -625,21 +698,21 @@ ALTER TABLE public.education_space_access OWNER TO postgres;
 -- Name: TABLE education_space_access; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON TABLE public.education_space_access IS 'Gère l''accès à l''espace éducatif avec période d''essai gratuite de 14 jours et abonnement mensuel de 37$/mois (30 jours)';
+COMMENT ON TABLE public.education_space_access IS 'G├¿re l''acc├¿s ├á l''espace ├®ducatif avec p├®riode d''essai gratuite de 14 jours et abonnement mensuel de 37$/mois (30 jours)';
 
 
 --
 -- Name: COLUMN education_space_access.trial_start_date; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.education_space_access.trial_start_date IS 'Date de début de la période d''essai gratuite (14 jours)';
+COMMENT ON COLUMN public.education_space_access.trial_start_date IS 'Date de d├®but de la p├®riode d''essai gratuite (14 jours)';
 
 
 --
 -- Name: COLUMN education_space_access.trial_end_date; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.education_space_access.trial_end_date IS 'Date de fin de la période d''essai (automatiquement 14 jours après trial_start_date)';
+COMMENT ON COLUMN public.education_space_access.trial_end_date IS 'Date de fin de la p├®riode d''essai (automatiquement 14 jours apr├¿s trial_start_date)';
 
 
 --
@@ -660,7 +733,7 @@ COMMENT ON COLUMN public.education_space_access.payment_date IS 'Date du dernier
 -- Name: COLUMN education_space_access.subscription_end_date; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.education_space_access.subscription_end_date IS 'Date de fin de l''abonnement mensuel (30 jours après payment_date). L''utilisateur doit renouveler chaque mois.';
+COMMENT ON COLUMN public.education_space_access.subscription_end_date IS 'Date de fin de l''abonnement mensuel (30 jours apr├¿s payment_date). L''utilisateur doit renouveler chaque mois.';
 
 
 --
@@ -968,7 +1041,7 @@ ALTER TABLE public.points_educatifs OWNER TO postgres;
 -- Name: TABLE points_educatifs; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON TABLE public.points_educatifs IS 'Points accumulés par les utilisateurs pour le classement';
+COMMENT ON TABLE public.points_educatifs IS 'Points accumul├®s par les utilisateurs pour le classement';
 
 
 --
@@ -1008,21 +1081,21 @@ ALTER TABLE public.product_promotion_access OWNER TO postgres;
 -- Name: TABLE product_promotion_access; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON TABLE public.product_promotion_access IS 'Gère l''accès à la mise en avant de produits avec période d''essai gratuite de 14 jours et abonnement mensuel de 37$/mois (30 jours)';
+COMMENT ON TABLE public.product_promotion_access IS 'G├¿re l''acc├¿s ├á la mise en avant de produits avec p├®riode d''essai gratuite de 14 jours et abonnement mensuel de 37$/mois (30 jours)';
 
 
 --
 -- Name: COLUMN product_promotion_access.trial_start_date; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.product_promotion_access.trial_start_date IS 'Date de début de la période d''essai gratuite (14 jours)';
+COMMENT ON COLUMN public.product_promotion_access.trial_start_date IS 'Date de d├®but de la p├®riode d''essai gratuite (14 jours)';
 
 
 --
 -- Name: COLUMN product_promotion_access.trial_end_date; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.product_promotion_access.trial_end_date IS 'Date de fin de la période d''essai (automatiquement 14 jours après trial_start_date)';
+COMMENT ON COLUMN public.product_promotion_access.trial_end_date IS 'Date de fin de la p├®riode d''essai (automatiquement 14 jours apr├¿s trial_start_date)';
 
 
 --
@@ -1043,7 +1116,7 @@ COMMENT ON COLUMN public.product_promotion_access.payment_date IS 'Date du derni
 -- Name: COLUMN product_promotion_access.subscription_end_date; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.product_promotion_access.subscription_end_date IS 'Date de fin de l''abonnement mensuel (30 jours après payment_date). L''utilisateur doit renouveler chaque mois.';
+COMMENT ON COLUMN public.product_promotion_access.subscription_end_date IS 'Date de fin de l''abonnement mensuel (30 jours apr├¿s payment_date). L''utilisateur doit renouveler chaque mois.';
 
 
 --
@@ -1211,7 +1284,7 @@ ALTER TABLE public.professeurs OWNER TO postgres;
 -- Name: TABLE professeurs; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON TABLE public.professeurs IS 'Professeurs vérifiés pouvant publier du contenu éducatif';
+COMMENT ON TABLE public.professeurs IS 'Professeurs v├®rifi├®s pouvant publier du contenu ├®ducatif';
 
 
 --
@@ -1295,7 +1368,7 @@ ALTER TABLE public.quiz OWNER TO postgres;
 -- Name: TABLE quiz; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON TABLE public.quiz IS 'Quiz créés par les professeurs';
+COMMENT ON TABLE public.quiz IS 'Quiz cr├®├®s par les professeurs';
 
 
 --
@@ -1320,7 +1393,7 @@ ALTER TABLE public.quiz_questions OWNER TO postgres;
 -- Name: TABLE quiz_questions; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON TABLE public.quiz_questions IS 'Questions des quiz avec réponses correctes';
+COMMENT ON TABLE public.quiz_questions IS 'Questions des quiz avec r├®ponses correctes';
 
 
 --
@@ -1347,7 +1420,7 @@ ALTER TABLE public.quiz_resultats OWNER TO postgres;
 -- Name: TABLE quiz_resultats; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON TABLE public.quiz_resultats IS 'Résultats des quiz complétés par les utilisateurs';
+COMMENT ON TABLE public.quiz_resultats IS 'R├®sultats des quiz compl├®t├®s par les utilisateurs';
 
 
 --
@@ -1394,14 +1467,14 @@ ALTER TABLE public.story_views OWNER TO postgres;
 -- Name: TABLE story_views; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON TABLE public.story_views IS 'Table pour tracker les vues des stories avec détails démographiques et horodatage précis';
+COMMENT ON TABLE public.story_views IS 'Table pour tracker les vues des stories avec d├®tails d├®mographiques et horodatage pr├®cis';
 
 
 --
 -- Name: COLUMN story_views.story_id; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.story_views.story_id IS 'ID de la story qui a été vue';
+COMMENT ON COLUMN public.story_views.story_id IS 'ID de la story qui a ├®t├® vue';
 
 
 --
@@ -1517,14 +1590,14 @@ COMMENT ON TABLE public.user_donations IS 'Historique des dons entre utilisateur
 -- Name: COLUMN user_donations.original_amount; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.user_donations.original_amount IS 'Montant total payé par le donateur (100%)';
+COMMENT ON COLUMN public.user_donations.original_amount IS 'Montant total pay├® par le donateur (100%)';
 
 
 --
 -- Name: COLUMN user_donations.recipient_amount; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.user_donations.recipient_amount IS 'Montant reçu par le destinataire (50%)';
+COMMENT ON COLUMN public.user_donations.recipient_amount IS 'Montant re├ºu par le destinataire (50%)';
 
 
 --
@@ -1538,7 +1611,7 @@ COMMENT ON COLUMN public.user_donations.commission_amount IS 'Montant de commiss
 -- Name: COLUMN user_donations.commission_rate; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.user_donations.commission_rate IS 'Taux de commission appliqué (%)';
+COMMENT ON COLUMN public.user_donations.commission_rate IS 'Taux de commission appliqu├® (%)';
 
 
 --
@@ -1594,7 +1667,7 @@ ALTER TABLE public.user_wallets OWNER TO postgres;
 -- Name: TABLE user_wallets; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON TABLE public.user_wallets IS 'Portefeuilles des utilisateurs pour stocker les dons reçus';
+COMMENT ON TABLE public.user_wallets IS 'Portefeuilles des utilisateurs pour stocker les dons re├ºus';
 
 
 --
@@ -1645,7 +1718,7 @@ ALTER TABLE public.utilisateurs OWNER TO postgres;
 -- Name: COLUMN utilisateurs.is_admin; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.utilisateurs.is_admin IS 'Indique si l''utilisateur est administrateur (accès aux fonctions admin)';
+COMMENT ON COLUMN public.utilisateurs.is_admin IS 'Indique si l''utilisateur est administrateur (acc├¿s aux fonctions admin)';
 
 
 --
@@ -1682,7 +1755,7 @@ ALTER VIEW public.v_donations_with_commission OWNER TO postgres;
 -- Name: VIEW v_donations_with_commission; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON VIEW public.v_donations_with_commission IS 'Vue complète des donations avec détails commission pour admin';
+COMMENT ON VIEW public.v_donations_with_commission IS 'Vue compl├¿te des donations avec d├®tails commission pour admin';
 
 
 --
@@ -1817,28 +1890,28 @@ ALTER TABLE public.video_sponsorship_payments OWNER TO postgres;
 -- Name: TABLE video_sponsorship_payments; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON TABLE public.video_sponsorship_payments IS 'Historique des paiements de sponsorisation de vidéos (100$ pour 7 jours en haut du fil d''actualité)';
+COMMENT ON TABLE public.video_sponsorship_payments IS 'Historique des paiements de sponsorisation de vid├®os (100$ pour 7 jours en haut du fil d''actualit├®)';
 
 
 --
 -- Name: COLUMN video_sponsorship_payments.sponsor_start_date; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.video_sponsorship_payments.sponsor_start_date IS 'Date de début de la sponsorisation';
+COMMENT ON COLUMN public.video_sponsorship_payments.sponsor_start_date IS 'Date de d├®but de la sponsorisation';
 
 
 --
 -- Name: COLUMN video_sponsorship_payments.sponsor_end_date; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.video_sponsorship_payments.sponsor_end_date IS 'Date de fin de la sponsorisation (7 jours après sponsor_start_date)';
+COMMENT ON COLUMN public.video_sponsorship_payments.sponsor_end_date IS 'Date de fin de la sponsorisation (7 jours apr├¿s sponsor_start_date)';
 
 
 --
 -- Name: COLUMN video_sponsorship_payments.amount_paid; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON COLUMN public.video_sponsorship_payments.amount_paid IS 'Montant payé pour la sponsorisation (100$)';
+COMMENT ON COLUMN public.video_sponsorship_payments.amount_paid IS 'Montant pay├® pour la sponsorisation (100$)';
 
 
 --
@@ -1882,7 +1955,7 @@ ALTER TABLE public.video_views OWNER TO postgres;
 -- Name: TABLE video_views; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON TABLE public.video_views IS 'Table pour suivre les vues vidéo par utilisateur, évite les doublons et track la durée de visionnage';
+COMMENT ON TABLE public.video_views IS 'Table pour suivre les vues vid├®o par utilisateur, ├®vite les doublons et track la dur├®e de visionnage';
 
 
 --
@@ -1953,7 +2026,7 @@ ALTER TABLE public.wallet_transactions OWNER TO postgres;
 -- Name: TABLE wallet_transactions; Type: COMMENT; Schema: public; Owner: postgres
 --
 
-COMMENT ON TABLE public.wallet_transactions IS 'Historique détaillé de toutes les transactions du portefeuille';
+COMMENT ON TABLE public.wallet_transactions IS 'Historique d├®taill├® de toutes les transactions du portefeuille';
 
 
 --
@@ -4301,5 +4374,5 @@ ALTER TABLE ONLY public.withdrawal_requests
 -- PostgreSQL database dump complete
 --
 
-\unrestrict sptmCRwY5a3aN7iiNK3wWzP9yjA7PT5n3qRHjnGemxwPcamEXEXwxBynPC3ceqf
+\unrestrict 3SEOrrUPIboMNXlcmFMku2bnFEZn82AYlO4pxOv0lMZCDsWavkD2uaViIaZRVnw
 
