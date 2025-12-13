@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//home/nithadiene/Projects/sauvegarder chatworld/sauvegarder chatworld/chatworld_version_expres_react_postgressql/version en develepoment actuel/chatworld 1/chatworld-backend/**)",
+      "Bash(lsof:*)",
+      "Bash(node server.js)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

@@ -1,0 +1,722 @@
+import React, { useState, useRef, useEffect, useCallback } from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  Dimensions,
+  FlatList,
+  Image,
+  TouchableWithoutFeedback,
+  Animated,
+  ActivityIndicator,
+  TextInput,
+  KeyboardAvoidingView,
+  Platform,
+  Alert,
+  TouchableOpacity,
+} from 'react-native';
+import { useNavigation, useRoute, CommonActions } from '@react-navigation/native';
+import { Video, ResizeMode, AVPlaybackStatus, AVPlaybackStatusSuccess } from 'expo-av';
+import { LinearGradient } from 'expo-linear-gradient';
+import { useStories } from './StoriesContext';
+import { StoryItem, UserProfile } from './interfaces';
+import apiClient from '../src/apiClien  placeholder: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: '#000',
+  },
+  textStoryContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 30,
+  },
+  textStoryContent: {
+    fontSize: 32,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
+    textAlign: 'center',
+    textShadowColor: 'rgba(0, 0, 0, 0.5)',
+    textShadowOffset: { width: 2, height: 2 },
+    textShadowRadius: 4,
+  },
+});import { Ionicons } from '@expo/vector-icons';
+import * as FileSystem from 'expo-file-system';
+import { format } from 'date-fns';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+const { width, height } = Dimensions.get('window');
+const verifiedBadgeImage = require('../assets/badge_bleu.png');
+const DEFAULT_PROFILE_PHOTO = require('../assets/default.png');
+
+interface RouteParams {
+  initialUser: UserProfile;
+  initialStories: StoryItem[];
+  initialIndex: number;
+}
+
+const Colors = {
+  primaryBackground: '#1a001a',
+  secondaryBackground: '#330033',
+  primaryText: '#ffffff',
+  secondaryText: '#cccccc',
+  accent: '#bb33ff',
+  inputBackground: 'rgba(255, 255, 255, 0.1)',
+};
+
+const STORY_DURATION = 5000;
+const PRELOAD_COUNT = 2;
+
+const StoryViewer: React.FC = () => {
+  const route = useRoute();
+  const navigation = useNavigation();
+  const { initialUser, initialStories, initialIndex } = route.params as RouteParams;
+  const [activeStoryIndex, setActiveStoryIndex] = useState(initialIndex);
+  const [isPaused, setIsPaused] = useState(false);
+  const flatListRef = useRef<FlatList>(null);
+  const { groupedStories } = useStories();
+  const [currentUserId, setCurrentUserId] = useState<string | undefined>(undefined);
+  const [message, setMessage] = useState('');
+  const [isPreloading, setIsPreloading] = useState(false);
+  const progressAnim = useRef(new Animated.Value(0)).current;
+
+  const updatedStories = initialStories;
+
+  const recordView = useCallback(async (storyId: string) => {
+    if (!currentUserId || initialUser.id === currentUserId) {
+      return;
+    }
+    try {
+      console.log('🔥 Recording view for story:', storyId);
+      const response = await apiClient.api.post(`/stories/${storyId}/view`, {
+        user_id: currentUserId,
+      });
+      console.log('🔥 View result:', response.data);
+      if (response.data.became_popular) {
+        console.log('🎉 Story became popular!', { storyId, viewCount: response.data.view_count });
+      }
+    } catch (error: any) {
+      console.error("Erreur lors de l'enregistrement de la vue:", error.message);
+    }
+  }, [initialUser, currentUserId]);
+
+  const handleNextStory = useCallback(() => {
+    if (activeStoryIndex < updatedStories.length - 1) {
+      flatListRef.current?.scrollToIndex({
+        index: activeStoryIndex + 1,
+        animated: true,
+      });
+      setActiveStoryIndex(prevIndex => prevIndex + 1);
+    } else {
+      navigation.goBack();
+    }
+  }, [activeStoryIndex, updatedStories.length, navigation]);
+
+  const handlePreviousStory = useCallback(() => {
+    if (activeStoryIndex > 0) {
+      flatListRef.current?.scrollToIndex({
+        index: activeStoryIndex - 1,
+        animated: true,
+      });
+      setActiveStoryIndex(prevIndex => prevIndex + 1);
+    }
+  }, [activeStoryIndex]);
+
+  const handlePress = useCallback((e: any) => {
+    const pressX = e.nativeEvent.locationX;
+    if (pressX < width / 2) {
+      handlePreviousStory();
+    } else {
+      handleNextStory();
+    }
+  }, [handlePreviousStory, handleNextStory]);
+
+  const handleSendMessage = async () => {
+    if (!message.trim() || !currentUserId) {
+      Alert.alert('Erreur', 'Impossible d\'envoyer un message vide.');
+      return;
+    }
+    const currentStory = updatedStories[activeStoryIndex];
+    if (!currentStory) {
+      Alert.alert('Erreur', 'Impossible de trouver la story actuelle.');
+      return;
+    }
+
+    const receiver_id = initialUser.id;
+    const story_id = currentStory.id;
+
+    try {
+      await apiClient.api.post('/messages/reply', {
+        senderId: currentUserId,
+        receiverId: receiver_id,
+        content: message,
+        storyId: story_id,
+        storyMediaUrl: currentStory.media_url,
+        storyMediaType: currentStory.media_type,
+        storyCaption: (currentStory as any).caption || null,
+      });
+
+      setMessage('');
+      Alert.alert('Succès', 'Message envoyé !');
+
+    } catch (err: any) {
+      console.error('Erreur lors de l\'envoi du message:', err);
+      Alert.alert('Erreur', 'Impossible d\'envoyer le message. Veuillez réessayer.');
+    }
+  };
+
+  // Vérifier si l'utilisateur peut voir ces stories
+  const checkVisibility = useCallback(async (): Promise<boolean> => {
+    if (!currentUserId || initialUser.id === currentUserId) {
+      return true; // Toujours afficher ses propres stories
+    }
+
+    try {
+      // Charger les paramètres de visibilité du créateur depuis le backend
+      // Pour l'instant, on utilise AsyncStorage (limité aux propres paramètres)
+      const mode = await AsyncStorage.getItem(`storyVisibility_${initialUser.id}_mode`);
+      const hiddenUsers = await AsyncStorage.getItem(`storyVisibility_${initialUser.id}_hidden`);
+      const allowedUsers = await AsyncStorage.getItem(`storyVisibility_${initialUser.id}_allowed`);
+
+      if (!mode || mode === 'everyone') {
+        return true;
+      }
+
+      if (mode === 'hide_from' && hiddenUsers) {
+        const hiddenList = JSON.parse(hiddenUsers);
+        if (hiddenList.includes(currentUserId)) {
+          Alert.alert('Stories masquées', 'Cet utilisateur a masqué ses stories pour vous.');
+          return false;
+        }
+      }
+
+      if (mode === 'show_only' && allowedUsers) {
+        const allowedList = JSON.parse(allowedUsers);
+        if (!allowedList.includes(currentUserId)) {
+          Alert.alert('Accès refusé', 'Vous n\'êtes pas autorisé à voir ces stories.');
+          return false;
+        }
+      }
+
+      return true;
+    } catch (error) {
+      console.error('Erreur vérification visibilité:', error);
+      return true; // En cas d'erreur, on affiche les stories
+    }
+  }, [currentUserId, initialUser.id]);
+
+  useEffect(() => {
+    const fetchUser = async () => {
+      try {
+        const authResponse = await apiClient.verifyToken();
+        setCurrentUserId(authResponse.data?.user.id);
+      } catch (e) {
+        console.error("Erreur lors de la vérification de l'utilisateur:", e);
+        setCurrentUserId(undefined);
+      }
+    };
+    fetchUser();
+    navigation.setOptions({ headerShown: false });
+  }, [navigation]);
+
+  // Vérifier la visibilité après le chargement du currentUserId
+  useEffect(() => {
+    const verifyVisibility = async () => {
+      if (currentUserId) {
+        const canView = await checkVisibility();
+        if (!canView) {
+          navigation.goBack();
+        }
+      }
+    };
+    verifyVisibility();
+  }, [currentUserId, checkVisibility, navigation]);
+
+  const preloadMedia = useCallback(async (index: number) => {
+    if (isPreloading) return;
+    setIsPreloading(true);
+    const storiesToPreload = updatedStories.slice(index, index + PRELOAD_COUNT);
+
+    const preloadPromises = storiesToPreload.map(async (story) => {
+      try {
+        if (story.media_type === 'image') {
+          await Image.prefetch(story.media_url);
+        } else if (story.media_type === 'video') {
+          const localUri = FileSystem.cacheDirectory + story.id + '.mp4';
+          const fileInfo = await FileSystem.getInfoAsync(localUri);
+          if (!fileInfo.exists) {
+            await FileSystem.downloadAsync(story.media_url, localUri);
+          }
+        }
+      } catch (e) {
+        console.warn(`Erreur de préchargement pour ${story.media_url}`, e);
+      }
+    });
+    await Promise.all(preloadPromises);
+    setIsPreloading(false);
+  }, [updatedStories, isPreloading]);
+
+  useEffect(() => {
+    preloadMedia(activeStoryIndex);
+  }, [activeStoryIndex, preloadMedia]);
+
+  const onViewableItemsChanged = useCallback(({ viewableItems }) => {
+    if (viewableItems.length > 0) {
+      const newIndex = viewableItems[0].index;
+      if (newIndex !== activeStoryIndex) {
+        setActiveStoryIndex(newIndex);
+      }
+    }
+  }, [activeStoryIndex]);
+
+  const onMediaReady = useCallback((duration: number) => {
+    progressAnim.setValue(0);
+    Animated.timing(progressAnim, {
+      toValue: 1,
+      duration: duration,
+      useNativeDriver: false,
+    }).start(({ finished }) => {
+      if (finished) {
+        handleNextStory();
+      }
+    });
+  }, [progressAnim, handleNextStory]);
+
+  const onVideoStatusUpdate = useCallback((status: AVPlaybackStatusSuccess) => {
+    const progress = status.positionMillis / status.durationMillis;
+    progressAnim.setValue(progress);
+    if (status.didJustFinish) {
+      handleNextStory();
+    }
+  }, [progressAnim, handleNextStory]);
+
+  const renderItem = useCallback(({ item, index }: { item: StoryItem, index: number }) => {
+    const isCurrent = index === activeStoryIndex;
+    const isMyStory = initialUser.id === currentUserId;
+
+    return (
+      <View style={styles.storyContainer}>
+        <StoryDisplay
+          key={item.id}
+          story={item}
+          isCurrent={isCurrent}
+          isPaused={isPaused}
+          onStoryEnd={handleNextStory}
+          recordView={recordView}
+          onMediaReady={onMediaReady}
+          onVideoStatusUpdate={onVideoStatusUpdate}
+        />
+        <TouchableWithoutFeedback
+          onPressIn={() => setIsPaused(true)}
+          onPressOut={() => setIsPaused(false)}
+          onPress={handlePress}
+        >
+          <View style={StyleSheet.absoluteFill}>
+            <LinearGradient
+              colors={['rgba(0,0,0,0.8)', 'transparent']}
+              style={styles.gradientHeader}
+            />
+            <TouchableOpacity style={styles.closeButton} onPress={() => navigation.goBack()}>
+              <Ionicons name="close" size={30} color="#fff" />
+            </TouchableOpacity>
+            <View style={styles.storyHeader}>
+              <View style={styles.progressBarContainer}>
+                {updatedStories.map((_, pIndex) => (
+                  <StoryProgressBar
+                    key={pIndex}
+                    index={pIndex}
+                    activeStoryIndex={activeStoryIndex}
+                    isPaused={isPaused}
+                    isCurrent={pIndex === activeStoryIndex}
+                    progressAnim={progressAnim}
+                  />
+                ))}
+              </View>
+              <TouchableOpacity style={styles.userInfo} onPress={() => {
+                if (initialUser.id) {
+                  navigation.dispatch(
+                    CommonActions.navigate({
+                      name: 'AutreProfilUtilisateur',
+                      params: { userId: initialUser.id },
+                    })
+                  );
+                }
+              }}>
+                <Image
+                  source={initialUser.photo ? { uri: initialUser.photo } : DEFAULT_PROFILE_PHOTO}
+                  style={styles.userAvatar}
+                />
+                <View style={styles.nameAndBadge}>
+                  <Text style={styles.username} numberOfLines={1}>
+                    {initialUser.prenom} {initialUser.nom}
+                  </Text>
+                  {initialUser.badge_verified && (
+                    <Image source={verifiedBadgeImage} style={styles.verifiedBadgeImage} />
+                  )}
+                </View>
+              </TouchableOpacity>
+            </View>
+            {isCurrent && isMyStory && (
+              <View style={styles.viewCountContainer}>
+                <Text style={styles.viewCountText}>
+                  👀 {groupedStories[initialUser.id]?.stories.find(s => s.id === item.id)?.view_count || 0} vue{(groupedStories[initialUser.id]?.stories.find(s => s.id === item.id)?.view_count || 0) > 1 ? 's' : ''}
+                </Text>
+              </View>
+            )}
+          </View>
+        </TouchableWithoutFeedback>
+      </View>
+    );
+  }, [activeStoryIndex, isPaused, initialUser, currentUserId, updatedStories, handleNextStory, handlePreviousStory, handlePress, groupedStories, onMediaReady, onVideoStatusUpdate]);
+
+  if (currentUserId === undefined) {
+    return (
+      <View style={styles.loadingContainer}>
+        <ActivityIndicator size="large" color="#fff" />
+      </View>
+    );
+  }
+
+  return (
+    <KeyboardAvoidingView
+      style={{ flex: 1 }}
+      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+    >
+      <View style={styles.mainContainer}>
+        <FlatList
+          ref={flatListRef}
+          data={updatedStories}
+          renderItem={renderItem}
+          keyExtractor={(item) => item.id}
+          horizontal
+          pagingEnabled
+          initialScrollIndex={initialIndex}
+          getItemLayout={(data, index) => ({ length: width, offset: width * index, index })}
+          showsHorizontalScrollIndicator={false}
+          onViewableItemsChanged={onViewableItemsChanged}
+          viewabilityConfig={{ itemVisiblePercentThreshold: 50 }}
+          initialNumToRender={2}
+          windowSize={5}
+        />
+        {currentUserId !== initialUser.id && (
+          <View style={styles.messageInputContainer}>
+            <TextInput
+              style={styles.textInput}
+              placeholder="Envoyer un message direct..."
+              placeholderTextColor={Colors.secondaryText}
+              value={message}
+              onChangeText={setMessage}
+              onFocus={() => setIsPaused(true)}
+              onBlur={() => setIsPaused(false)}
+            />
+            <TouchableOpacity onPress={handleSendMessage} style={styles.sendButton}>
+              <Ionicons name="paper-plane" size={24} color={Colors.primaryText} />
+            </TouchableOpacity>
+          </View>
+        )}
+      </View>
+    </KeyboardAvoidingView>
+  );
+};
+
+const StoryDisplay: React.FC<{
+  story: StoryItem;
+  isCurrent: boolean;
+  isPaused: boolean;
+  onStoryEnd: () => void;
+  recordView: (storyId: string) => void;
+  onMediaReady: (duration: number) => void;
+  onVideoStatusUpdate: (status: AVPlaybackStatusSuccess) => void;
+}> = ({ story, isCurrent, isPaused, onStoryEnd, recordView, onMediaReady, onVideoStatusUpdate }) => {
+  const isVideo = story.media_type === 'video';
+  const isTextStory = story.media_type === 'text';
+  const videoRef = useRef<Video>(null);
+  const [isMediaLoaded, setIsMediaLoaded] = useState(false);
+  const [mediaSource, setMediaSource] = useState<{ uri: string } | null>(null);
+
+  useEffect(() => {
+    let isMounted = true;
+    const fetchLocalVideoUri = async () => {
+      // Pour les stories textuelles, pas besoin de charger de média
+      if (isTextStory) {
+        if (isMounted) {
+          setIsMediaLoaded(true);
+          onMediaReady(STORY_DURATION);
+        }
+        return;
+      }
+      
+      if (isVideo) {
+        const localUri = FileSystem.cacheDirectory + story.id + '.mp4';
+        try {
+          const fileInfo = await FileSystem.getInfoAsync(localUri);
+          if (fileInfo.exists) {
+            if (isMounted) setMediaSource({ uri: localUri });
+          } else {
+            console.log("Le fichier vidéo n'est pas dans le cache, téléchargement...");
+            const { uri } = await FileSystem.downloadAsync(story.media_url, localUri);
+            if (isMounted) setMediaSource({ uri });
+          }
+        } catch (e) {
+          console.error("Erreur lors de la gestion du cache vidéo:", e);
+          if (isMounted) setMediaSource({ uri: story.media_url });
+        }
+      } else {
+        if (isMounted) setMediaSource({ uri: story.media_url });
+      }
+    };
+    fetchLocalVideoUri();
+    return () => {
+      isMounted = false;
+    };
+  }, [story.id, isVideo, story.media_url]);
+
+  useEffect(() => {
+    if (!isCurrent) {
+      if (videoRef.current) {
+        videoRef.current.unloadAsync();
+      }
+      return;
+    }
+    if (isVideo && videoRef.current) {
+      if (isPaused) {
+        videoRef.current.pauseAsync();
+      } else {
+        videoRef.current.playAsync();
+      }
+    }
+  }, [isPaused, isCurrent, isVideo]);
+
+  const handleVideoLoad = useCallback((status: AVPlaybackStatusSuccess) => {
+    setIsMediaLoaded(true);
+    if (status.durationMillis) {
+      onMediaReady(status.durationMillis);
+    }
+    recordView(story.id);
+    if (!isPaused) {
+      videoRef.current?.playAsync();
+    }
+  }, [onMediaReady, recordView, story.id, isPaused]);
+
+  const handleImageLoad = useCallback(() => {
+    setIsMediaLoaded(true);
+    onMediaReady(STORY_DURATION);
+    recordView(story.id);
+  }, [onMediaReady, recordView, story.id]);
+
+  const handlePlaybackStatusUpdate = useCallback((status: AVPlaybackStatus) => {
+    if (isCurrent && isVideo && status.isLoaded) {
+      onVideoStatusUpdate(status as AVPlaybackStatusSuccess);
+      if ((status as AVPlaybackStatusSuccess).didJustFinish) {
+        onStoryEnd();
+      }
+    }
+  }, [isCurrent, isVideo, onVideoStatusUpdate, onStoryEnd]);
+
+  useEffect(() => {
+    setIsMediaLoaded(false);
+  }, [story.id]);
+
+  if (!isCurrent) {
+    return <View style={styles.placeholder} />;
+  }
+
+  return (
+    <View style={StyleSheet.absoluteFillObject}>
+      {isTextStory ? (
+        <View style={[styles.textStoryContainer, { backgroundColor: story.background_color || '#4B0082' }]}>
+          <Text style={styles.textStoryContent}>
+            {story.caption}
+          </Text>
+        </View>
+      ) : mediaSource ? (
+        isVideo ? (
+          <Video
+            ref={videoRef}
+            source={mediaSource}
+            style={styles.media}
+            resizeMode={ResizeMode.COVER}
+            shouldPlay={false}
+            isLooping={false}
+            onPlaybackStatusUpdate={handlePlaybackStatusUpdate}
+            onLoadStart={() => setIsMediaLoaded(false)}
+            onLoad={handleVideoLoad}
+            onError={(e) => {
+              console.error("Erreur de lecture vidéo:", e);
+              onStoryEnd();
+            }}
+          />
+        ) : (
+          <Image
+            source={mediaSource}
+            style={[styles.media, !isMediaLoaded && { opacity: 0 }]}
+            resizeMode="cover"
+            onLoad={handleImageLoad}
+            onError={() => {
+              console.error("Erreur de chargement d'image.");
+              onStoryEnd();
+            }}
+          />
+        )
+      ) : (
+        <View style={styles.loadingContainer}>
+          <ActivityIndicator size="large" color="#fff" />
+        </View>
+      )}
+    </View>
+  );
+};
+
+const StoryProgressBar: React.FC<{
+  index: number;
+  activeStoryIndex: number;
+  isCurrent: boolean;
+  isPaused: boolean;
+  progressAnim: Animated.Value;
+}> = ({ index, activeStoryIndex, isCurrent, isPaused, progressAnim }) => {
+  const getProgress = () => {
+    if (index < activeStoryIndex) {
+      return '100%';
+    }
+    if (index > activeStoryIndex) {
+      return '0%';
+    }
+    return progressAnim.interpolate({
+      inputRange: [0, 1],
+      outputRange: ['0%', '100%'],
+    });
+  };
+
+  return (
+    <View style={styles.progressBarBG}>
+      <Animated.View style={[styles.progressBar, { width: getProgress() }]} />
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  mainContainer: {
+    flex: 1,
+    backgroundColor: 'black',
+  },
+  storyContainer: {
+    width,
+    height,
+  },
+  media: {
+    width: '100%',
+    height: '100%',
+  },
+  gradientHeader: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    top: 0,
+    height: 150,
+  },
+  closeButton: {
+    position: 'absolute',
+    top: 60,
+    right: 20,
+    zIndex: 1,
+  },
+  storyHeader: {
+    position: 'absolute',
+    top: 50,
+    left: 10,
+    right: 10,
+  },
+  progressBarContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 10,
+  },
+  progressBarBG: {
+    flex: 1,
+    height: 3,
+    backgroundColor: 'rgba(255,255,255,0.5)',
+    marginHorizontal: 2,
+    borderRadius: 2,
+  },
+  progressBar: {
+    height: '100%',
+    backgroundColor: '#fff',
+    borderRadius: 2,
+  },
+  userInfo: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  userAvatar: {
+    width: 35,
+    height: 35,
+    borderRadius: 17.5,
+    borderWidth: 2,
+    borderColor: '#fff',
+  },
+  nameAndBadge: {
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    marginLeft: 10,
+  },
+  username: {
+    color: '#fff',
+    fontWeight: 'bold',
+    flexShrink: 1,
+  },
+  verifiedBadgeImage: {
+    width: 20,
+    height: 20,
+    marginLeft: 3,
+  },
+  viewCountContainer: {
+    position: 'absolute',
+    bottom: 50,
+    alignSelf: 'center',
+    backgroundColor: 'rgba(0,0,0,0.5)',
+    paddingHorizontal: 15,
+    paddingVertical: 8,
+    borderRadius: 20,
+  },
+  viewCountText: {
+    color: '#fff',
+    fontWeight: 'bold',
+  },
+  loadingContainer: {
+    ...StyleSheet.absoluteFillObject,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  messageInputContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    width: '90%',
+    alignSelf: 'center',
+    paddingVertical: 10,
+    paddingBottom: Platform.OS === 'ios' ? 20 : 10,
+  },
+  textInput: {
+    flex: 1,
+    height: 50,
+    backgroundColor: Colors.inputBackground,
+    borderRadius: 25,
+    paddingHorizontal: 20,
+    color: Colors.primaryText,
+    fontSize: 16,
+    marginRight: 10,
+  },
+  sendButton: {
+    width: 50,
+    height: 50,
+    borderRadius: 25,
+    backgroundColor: Colors.accent,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  placeholder: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: 'black',
+  },
+});
+
+export default StoryViewer;

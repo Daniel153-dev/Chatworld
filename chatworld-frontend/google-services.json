@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "716901610503",
+    "project_id": "mediasocial-44a69",
+    "storage_bucket": "mediasocial-44a69.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:716901610503:android:610fcd4791a9a4915226a2",
+        "android_client_info": {
+          "package_name": "com.nithadiene.chatworld"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "716901610503-550bg47hl391gt5ud1g5hhs7pm2vcv4n.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCwXUi1KJfsyt7U4yKg26qtZaRzr5LR6iE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "716901610503-550bg47hl391gt5ud1g5hhs7pm2vcv4n.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "716901610503-qj9ddpf67d52sb8k0g68n6q79dpolajv.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.nithadiene.chatworld"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

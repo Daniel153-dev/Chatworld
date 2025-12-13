@@ -1,0 +1,6 @@
+[dotenv@17.2.1] injecting env (3) from .env -- tip: ⚙️  suppress all logs with { quiet: true }
+Serveur backend Stripe démarré sur http://localhost:3002
+Requête reçue pour /create-payment-sheet-products: { amount: 100, currency: 'usd' }
+Client Stripe créé: cus_TLii1tQAoRlqCD
+Clé éphémère créée
+PaymentIntent créé: pi_3SP1H8IfcuLkeM9x0JkacuLW
